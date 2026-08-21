@@ -31,7 +31,7 @@ export default function CardsPage() {
           <CardHeader><CardTitle>Novo cartão</CardTitle></CardHeader>
           <CardContent>
             <form action={createCreditCardAction} className="grid gap-4 md:grid-cols-2">
-              <label className="grid gap-2 text-sm"><span>Nome do cartão</span><Input name="name" placeholder="Nubank" /></label>
+              <label className="grid gap-2 text-sm"><span>Nome do cartão</span><Input name="name" placeholder="Banco Azul" /></label>
               <label className="grid gap-2 text-sm"><span>Limite total</span><Input name="limitAmount" placeholder="5000,00" /></label>
               <label className="grid gap-2 text-sm"><span>Bandeira</span><Input name="brand" placeholder="Mastercard" /></label>
               <label className="grid gap-2 text-sm"><span>Segmento / rede</span><Input name="network" placeholder="Gold, Black..." /></label>

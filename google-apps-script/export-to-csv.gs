@@ -1,12 +1,15 @@
+// Exemplo genérico de exportação: planilha de demonstração sintética.
+// Ajuste CARD_COLUMNS e os nomes dos cartões à sua própria planilha.
 const EXPORT_FOLDER_NAME = 'aurea-finance-export';
 const DEFAULT_YEAR = 2026;
-const BANK_COLORS = {
-  'MercadoPago': '#00bbfe',
-  'NuBank': '#9900ff',
-  'Nubank': '#9900ff',
-  'Banco do Brasil': '#fbbc04',
-  'Inter': '#ff6d01',
-  'MPInvest': '#00bbfe'
+const CARD_COLORS = {
+  'Banco Azul': '#2563eb',
+  'Banco Verde': '#16a34a',
+  'Carteira Digital': '#0ea5e9'
+};
+const CARD_KEYS = {
+  primary: 'banco-azul',
+  secondary: 'carteira-digital'
 };
 
 function onOpen() {
@@ -60,7 +63,7 @@ function buildAccountsCsv_(ss) {
       normalizeAccountType_(tipo),
       toCents_(saldo),
       produto,
-      BANK_COLORS[banco] || '#6b7280'
+      CARD_COLORS[banco] || '#6b7280'
     ]);
   }
 
@@ -175,8 +178,8 @@ function buildCardInstallmentsCsv_(ss) {
   const sheet = ss.getSheetByName('Cartões');
   const rows = getDisplayValues_(sheet);
   const out = [];
-  collectCardInstallments_(rows, 'nubank', 1, 2, 3, 4, 11, out);
-  collectCardInstallments_(rows, 'mercadopago', 6, 7, 8, 9, 13, out);
+  collectCardInstallments_(rows, CARD_KEYS.primary, 1, 2, 3, 4, 11, out);
+  collectCardInstallments_(rows, CARD_KEYS.secondary, 6, 7, 8, 9, 13, out);
   return { fileName: 'parcelas_cartao.csv', headers: ['cartao','data_vencimento_iso','descricao_compra','valor_parcela_centavos','numero_parcela','total_parcelas','tipo','responsavel'], rows: out };
 }
 
@@ -185,8 +188,8 @@ function buildFutureBillsCsv_(ss) {
   const rows = getDisplayValues_(sheet);
   const out = [];
   const seen = {};
-  collectBillRows_(rows, 'nubank', 11, 12, out, seen);
-  collectBillRows_(rows, 'mercadopago', 13, 14, out, seen);
+  collectBillRows_(rows, CARD_KEYS.primary, 11, 12, out, seen);
+  collectBillRows_(rows, CARD_KEYS.secondary, 13, 14, out, seen);
   return { fileName: 'faturas_futuras.csv', headers: ['cartao','data_vencimento_iso','valor_total_centavos'], rows: out };
 }
 
@@ -412,7 +415,8 @@ function normalizeAnyDateToIso_(value) {
 }
 
 function inferBillYear_(month) {
-  return month < 3 ? 2027 : 2026;
+  // Faturas de jan/fev com data curta pertencem ao ciclo do ano seguinte.
+  return month < 3 ? DEFAULT_YEAR + 1 : DEFAULT_YEAR;
 }
 
 function isoDateParts_(year, month, day) {

@@ -33,7 +33,7 @@ export function AccountForm() {
         <form className="grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
           <div className="space-y-2 md:col-span-2"><Label>Nome</Label><Input {...form.register("name")} placeholder="Banco Principal" /></div>
           <div className="space-y-2"><Label>Tipo</Label><Select {...form.register("type")}><option value="checking">Conta corrente</option><option value="savings">Poupança</option><option value="cash">Carteira</option><option value="investment">Investimento</option><option value="reserve">Reserva</option><option value="credit_card_settlement">Conta pagadora de fatura</option></Select></div>
-          <div className="space-y-2"><Label>Instituição</Label><Input {...form.register("institution")} placeholder="Banco do Brasil" /></div>
+          <div className="space-y-2"><Label>Instituição</Label><Input {...form.register("institution")} placeholder="Banco Azul" /></div>
           <div className="space-y-2"><Label>Saldo inicial</Label><Input {...form.register("openingBalance")} placeholder="0,00" /></div>
           <div className="space-y-2"><Label>Cor</Label><Input type="color" {...form.register("color")} /></div>
           <div className="space-y-2 md:col-span-2"><Label>Notas</Label><Input {...form.register("notes")} placeholder="Observações úteis" /></div>
