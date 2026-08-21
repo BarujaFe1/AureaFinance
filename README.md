@@ -140,12 +140,16 @@ assets/screenshots           UI evidence
 ## Quick Start
 
 ```bash
-npm install
-# configure env from .env.example / env.example
-npm run dev
+corepack enable
+pnpm install --frozen-lockfile
+pnpm db:migrate        # cria o schema SQLite a partir de zero
+pnpm db:seed           # dataset sintético (contas, cartões, faturas, ledger)
+pnpm dev
 ```
 
-Follow in-repo notes for DB seed/migrate scripts under `scripts/` and `DATABASE_NOTES.md`.
+Opcional: na página **Import**, carregue o bootstrap de demonstração (`Money.xlsx` sintético) ou importe sua própria planilha pelo pipeline staging → dry-run → commit.
+
+Backup/restore: `pnpm db:backup` · `pnpm db:restore`.
 
 ---
 
@@ -154,6 +158,14 @@ Follow in-repo notes for DB seed/migrate scripts under `scripts/` and `DATABASE_
 - **SQLite local-first** for privacy and offline operation
 - **Drizzle** for typed schema close to SQL
 - **Daily reconciliation** as a first-class workflow, not only charts
+
+Deep dives (pt-BR):
+
+- [`docs/data-model.md`](./docs/data-model.md) — modelo relacional + ERD Mermaid
+- [`docs/RECONCILIATION_AUDIT.md`](./docs/RECONCILIATION_AUDIT.md) — regras, invariantes, idempotência e atomicidade do import
+- [`docs/PORTFOLIO_SQL.md`](./docs/PORTFOLIO_SQL.md) — 6 queries auditáveis com saída real
+- [`docs/TECHNICAL_DECISIONS.md`](./docs/TECHNICAL_DECISIONS.md) — ADRs resumidos
+- [`SECURITY_NOTES.md`](./SECURITY_NOTES.md) — threat model local-first e estado de privacidade
 
 ---
 

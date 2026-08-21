@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
-import { accountBalanceSnapshots, accounts, categories, creditCardBills, creditCards, cryptoPositions, netWorthSnapshots, recurringRules, reserves, settings, stockPositions, tags } from "@/db/schema";
+import { accountBalanceSnapshots, accounts, categories, creditCardBills, creditCards, cryptoPositions, netWorthSnapshots, recurringRules, reserves, settings, stockPositions, tags, transactions, transfers } from "@/db/schema";
 import { parseCurrencyToCents } from "@/lib/currency";
-import { nowTs } from "@/lib/dates";
+import { isoMonth, nowTs } from "@/lib/dates";
 import { slugify, uid } from "@/lib/utils";
 
 // Seed 100% sintética: entidades e valores fictícios, determinísticos, alinhados
@@ -215,6 +215,66 @@ function ensureRecurring(title: string, accountId: string, amount: string, nextR
   }).run();
 }
 
+function ensureTransaction(input: {
+  accountId: string;
+  description: string;
+  amount: string;
+  direction: "income" | "expense" | "transfer_in" | "transfer_out" | "bill_payment" | "adjustment";
+  occurredOn: string;
+  categoryName?: string;
+}) {
+  const existing = db.select().from(transactions).all().find(
+    (row) => row.description === input.description && row.occurredOn === input.occurredOn && row.accountId === input.accountId
+  );
+  if (existing) return existing;
+  const categoryId = input.categoryName
+    ? db.select().from(categories).all().find((row) => row.slug === slugify(input.categoryName!))?.id ?? null
+    : null;
+  const id = uid("txn");
+  db.insert(transactions).values({
+    id,
+    accountId: input.accountId,
+    categoryId,
+    subcategoryId: null,
+    transferId: null,
+    recurringOccurrenceId: null,
+    sourceImportRowId: null,
+    sourceImportBatchId: null,
+    direction: input.direction,
+    status: "posted",
+    description: input.description,
+    counterparty: "",
+    amountCents: parseCurrencyToCents(input.amount),
+    occurredOn: input.occurredOn,
+    dueOn: input.occurredOn,
+    competenceMonth: isoMonth(input.occurredOn),
+    notes: "",
+    isProjected: false,
+    createdAt: now,
+    updatedAt: now
+  }).run();
+  return db.select().from(transactions).where(eq(transactions.id, id)).get()!;
+}
+
+function ensureTransferPair(outAccountId: string, inAccountId: string, amount: string, occurredOn: string) {
+  const description = `Transferência entre contas ${occurredOn}`;
+  const out = ensureTransaction({ accountId: outAccountId, description, amount, direction: "transfer_out", occurredOn });
+  const inn = ensureTransaction({ accountId: inAccountId, description, amount, direction: "transfer_in", occurredOn });
+  const existing = db.select().from(transfers).all().find((row) => row.outTransactionId === out.id);
+  if (existing) return;
+  db.insert(transfers).values({
+    id: uid("trf"),
+    fromAccountId: outAccountId,
+    toAccountId: inAccountId,
+    amountCents: parseCurrencyToCents(amount),
+    occurredOn,
+    notes: "",
+    outTransactionId: out.id,
+    inTransactionId: inn.id,
+    createdAt: now
+  }).run();
+}
+
 ensureMainSettings();
 ensureCategories();
 
@@ -250,6 +310,43 @@ ensureRecurring("Academia Corpo", bancoAzul.id, "119,90", `${currentMonth}-25`, 
 const today = new Date().toISOString().slice(0, 10);
 ensureAccountSnapshot(bancoAzul.id, today, "1250,50");
 ensureAccountSnapshot(bancoVerde.id, today, "0,00");
+
+// Ledger sintético determinístico (3 meses) para alimentar analytics e reconciliação.
+for (const day of ["2026-06-05", "2026-07-05", "2026-08-05"]) {
+  ensureTransaction({ accountId: bancoAzul.id, description: "Salário Demo", amount: "3500,00", direction: "income", occurredOn: day, categoryName: "Salário" });
+}
+for (const day of ["2026-06-10", "2026-07-10", "2026-08-10"]) {
+  ensureTransaction({ accountId: bancoVerde.id, description: "Aluguel Demo", amount: "1200,00", direction: "expense", occurredOn: day, categoryName: "Moradia" });
+}
+for (const [day, amount] of [
+  ["2026-06-15", "320,45"],
+  ["2026-07-16", "287,30"],
+  ["2026-08-14", "295,80"]
+] as const) {
+  ensureTransaction({ accountId: bancoAzul.id, description: "Mercado Central", amount, direction: "expense", occurredOn: day, categoryName: "Alimentação" });
+}
+for (const day of ["2026-06-01", "2026-07-01", "2026-08-01"]) {
+  ensureTransaction({ accountId: bancoAzul.id, description: "Streaming Exemplo", amount: "29,90", direction: "expense", occurredOn: day, categoryName: "Assinaturas" });
+}
+ensureTransferPair(bancoAzul.id, bancoVerde.id, "200,00", "2026-07-20");
+
+// Fatura de julho do Cartão Azul quitada na data de vencimento.
+const julyBill = db.select().from(creditCardBills).all().find((row) => row.creditCardId === cartaoAzul.id && row.billMonth === "2026-07");
+if (julyBill && julyBill.status !== "paid") {
+  const settlement = ensureTransaction({
+    accountId: bancoAzul.id,
+    description: `Pagamento fatura Cartão Azul 2026-07`,
+    amount: "225,00",
+    direction: "bill_payment",
+    occurredOn: "2026-07-28",
+    categoryName: undefined
+  });
+  db.update(creditCardBills)
+    .set({ paidAmountCents: julyBill.totalAmountCents, status: "paid", settlementTransactionId: settlement.id, updatedAt: now })
+    .where(eq(creditCardBills.id, julyBill.id))
+    .run();
+}
+
 ensureReserve("Reserva de Emergência", "3500,00");
 ensureReserve("Equipamentos Demo", "750,00");
 ensureStock("DEMO3", "Energia Demo S.A.", 10, "1000,00");

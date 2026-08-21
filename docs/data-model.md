@@ -1,5 +1,35 @@
 # Modelo de dados explicado
 
+## Visão relacional (ERD)
+
+Gerado a partir do schema real (`db/schema.ts` + migrations). Núcleo monetário + proveniência de importação:
+
+```mermaid
+erDiagram
+    ACCOUNTS ||--o{ TRANSACTIONS : "registra"
+    ACCOUNTS ||--o{ ACCOUNT_BALANCE_SNAPSHOTS : "confere"
+    CATEGORIES ||--o{ TRANSACTIONS : "classifica"
+    CATEGORIES ||--o{ SUBCATEGORIES : "detalha"
+    TRANSACTIONS }o--o{ TAGS : "transaction_tags"
+    TRANSFERS }o--|| ACCOUNTS : "origem"
+    TRANSFERS }o--|| ACCOUNTS : "destino"
+    ACCOUNTS ||--o{ RECURRING_RULES : "origina"
+    RECURRING_RULES ||--o{ RECURRING_OCCURRENCES : "materializa"
+    RECURRING_OCCURRENCES |o--o| TRANSACTIONS : "postar"
+    ACCOUNTS |o--o{ CREDIT_CARDS : "liquida (settlement)"
+    CREDIT_CARDS ||--o{ CREDIT_CARD_BILLS : "emite"
+    CREDIT_CARD_BILLS ||--o{ BILL_ENTRIES : "compoem"
+    CARD_PURCHASES ||--o{ CARD_INSTALLMENTS : "parcela"
+    CREDIT_CARD_BILLS ||--o{ CARD_INSTALLMENTS : "recebe"
+    CARD_PURCHASES |o--o{ BILL_ENTRIES : "origina"
+    IMPORT_BATCHES ||--o{ IMPORT_RAW_ROWS : "staging"
+    IMPORT_BATCHES ||--o{ IMPORT_MAPPINGS : "mapeia"
+    IMPORT_BATCHES ||--o{ IMPORT_ISSUES : "aponta"
+    IMPORT_BATCHES |o--o{ TRANSACTIONS : "proveniencia"
+```
+
+Grain e invariantes: ver [`RECONCILIATION_AUDIT.md`](./RECONCILIATION_AUDIT.md).
+
 ## accounts
 
 Representa contas reais do usuário.
