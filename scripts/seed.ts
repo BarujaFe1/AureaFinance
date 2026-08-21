@@ -5,6 +5,8 @@ import { parseCurrencyToCents } from "@/lib/currency";
 import { nowTs } from "@/lib/dates";
 import { slugify, uid } from "@/lib/utils";
 
+// Seed 100% sintética: entidades e valores fictícios, determinísticos, alinhados
+// ao dataset de demonstração de lib/money-bootstrap.ts. Nenhum dado real.
 const now = nowTs();
 
 function ensureMainSettings() {
@@ -57,7 +59,7 @@ function ensureAccount(name: string, institution: string, color: string) {
     institution,
     openingBalanceCents: 0,
     color,
-    notes: "Conta seeded para liquidação e projeções iniciais.",
+    notes: "Conta sintética de demonstração.",
     includeInNetWorth: true,
     isArchived: false,
     sortOrder: now,
@@ -90,16 +92,15 @@ function ensureCard(definition: { name: string; slug: string; color: string; clo
   return db.select().from(creditCards).where(eq(creditCards.id, id)).get()!;
 }
 
-function ensureBill(cardId: string, dueOn: string, amount: string) {
-  const month = dueOn.slice(0, 7);
-  const existing = db.select().from(creditCardBills).all().find((row) => row.creditCardId === cardId && row.dueOn === dueOn);
+function ensureBill(cardId: string, billMonth: string, closesDay: number, dueDay: number, amount: string) {
+  const existing = db.select().from(creditCardBills).all().find((row) => row.creditCardId === cardId && row.billMonth === billMonth);
   if (existing) return;
   db.insert(creditCardBills).values({
     id: uid("bill"),
     creditCardId: cardId,
-    billMonth: month,
-    closesOn: `${month}-${String(month === "2026-03" ? 18 : 18).padStart(2, "0")}`,
-    dueOn,
+    billMonth,
+    closesOn: `${billMonth}-${String(closesDay).padStart(2, "0")}`,
+    dueOn: `${billMonth}-${String(dueDay).padStart(2, "0")}`,
     totalAmountCents: parseCurrencyToCents(amount),
     paidAmountCents: 0,
     status: "open",
@@ -107,7 +108,6 @@ function ensureBill(cardId: string, dueOn: string, amount: string) {
     updatedAt: now
   }).run();
 }
-
 
 function ensureAccountSnapshot(accountId: string, snapshotDate: string, amount: string, source = "seed") {
   const existing = db.select().from(accountBalanceSnapshots).all().find((row) => row.accountId === accountId && row.snapshotDate === snapshotDate);
@@ -184,9 +184,9 @@ function ensureDailyNetWorthSnapshot(date: string, totalCents: number) {
   db.insert(netWorthSnapshots).values({
     id: uid("nws"),
     date,
-    accountBalanceCents: 250_000,
+    accountBalanceCents: 150_000,
     investment1Cents: 300_000,
-    investment2Cents: totalCents - 550_000,
+    investment2Cents: totalCents - 450_000,
     totalCents,
     variationType: "seed",
     createdAt: now
@@ -218,65 +218,44 @@ function ensureRecurring(title: string, accountId: string, amount: string, nextR
 ensureMainSettings();
 ensureCategories();
 
-const mercadoPagoCc = ensureAccount("MercadoPago CC", "MercadoPago", "#00bbfe");
-const nuBankCc = ensureAccount("NuBank CC", "NuBank", "#9900ff");
+const bancoAzul = ensureAccount("Banco Azul CC", "Banco Azul", "#0ea5e9");
+const bancoVerde = ensureAccount("Banco Verde CC", "Banco Verde", "#22c55e");
 
-const nubankCard = ensureCard({ name: "Nubank", slug: "nubank", color: "#9900ff", closeDay: 18, dueDay: 25, settlementAccountName: "NuBank CC", institution: "NuBank" });
-const mercadoPagoCard = ensureCard({ name: "MercadoPago", slug: "mercadopago", color: "#00bbfe", closeDay: 8, dueDay: 15, settlementAccountName: "MercadoPago CC", institution: "MercadoPago" });
+const cartaoAzul = ensureCard({ name: "Cartão Azul", slug: "cartao-azul", color: "#0ea5e9", closeDay: 20, dueDay: 28, settlementAccountName: "Banco Azul CC", institution: "Banco Azul" });
+const cartaoVerde = ensureCard({ name: "Cartão Verde", slug: "cartao-verde", color: "#22c55e", closeDay: 10, dueDay: 18, settlementAccountName: "Banco Verde CC", institution: "Banco Verde" });
 
-for (const [dueOn, amount] of [
-  ["2026-03-25", "990,33"],
-  ["2026-04-25", "672,23"],
-  ["2026-05-25", "672,23"],
-  ["2026-06-25", "680,70"],
-  ["2026-07-25", "566,25"],
-  ["2026-08-25", "566,25"],
-  ["2026-09-25", "416,35"],
-  ["2026-10-25", "256,35"],
-  ["2026-11-25", "256,35"],
-  ["2026-12-25", "256,35"],
-  ["2027-01-25", "256,35"],
-  ["2027-02-25", "0,00"],
-  ["2027-03-25", "0,00"]
-] as const) ensureBill(nubankCard.id, dueOn, amount);
+for (const [billMonth, amount] of [
+  ["2026-03", "450,00"],
+  ["2026-04", "300,00"],
+  ["2026-05", "300,00"],
+  ["2026-06", "225,00"],
+  ["2026-07", "225,00"],
+  ["2026-08", "225,00"]
+] as const) ensureBill(cartaoAzul.id, billMonth, 20, 28, amount);
 
-for (const [dueOn, amount] of [
-  ["2026-04-15", "193,11"],
-  ["2026-05-15", "138,76"],
-  ["2026-06-15", "138,76"],
-  ["2026-07-15", "138,76"],
-  ["2026-08-15", "138,76"],
-  ["2026-09-15", "100,12"],
-  ["2026-10-15", "100,12"],
-  ["2026-11-15", "100,12"],
-  ["2026-12-15", "61,48"],
-  ["2027-01-15", "61,48"],
-  ["2027-02-15", "61,48"],
-  ["2027-03-15", "33,48"],
-  ["2027-04-15", "33,48"],
-  ["2027-05-15", "33,48"],
-  ["2027-06-15", "0,00"]
-] as const) ensureBill(mercadoPagoCard.id, dueOn, amount);
+for (const [billMonth, amount] of [
+  ["2026-03", "120,00"],
+  ["2026-04", "90,00"],
+  ["2026-05", "90,00"],
+  ["2026-06", "90,00"],
+  ["2026-07", "60,00"],
+  ["2026-08", "60,00"]
+] as const) ensureBill(cartaoVerde.id, billMonth, 10, 18, amount);
 
-function firstBusinessDayAfter12() {
-  const date = new Date();
-  date.setDate(13);
-  while (date.getDay() === 0 || date.getDay() === 6) date.setDate(date.getDate() + 1);
-  return date.toISOString().slice(0, 10);
-}
+const currentMonth = new Date().toISOString().slice(0, 7);
+ensureRecurring("Bônus Mensal Demo", bancoAzul.id, "1000,00", `${currentMonth}-13`, "income");
+ensureRecurring("Internet Demo", bancoVerde.id, "89,90", `${currentMonth}-21`, "expense");
+ensureRecurring("Academia Corpo", bancoAzul.id, "119,90", `${currentMonth}-25`, "expense", "CARD_RECURRING");
 
-ensureRecurring("Mesada Olga", mercadoPagoCc.id, "1000,00", firstBusinessDayAfter12(), "income", "FIRST_BUSINESS_DAY_AFTER_12");
-ensureRecurring("Internet/GloboPlay", mercadoPagoCc.id, "79,89", `${new Date().toISOString().slice(0, 7)}-21`, "expense");
-ensureRecurring("SmartFit", nuBankCc.id, "149,90", `${new Date().toISOString().slice(0, 7)}-25`, "expense", "CARD_RECURRING");
+const today = new Date().toISOString().slice(0, 10);
+ensureAccountSnapshot(bancoAzul.id, today, "1250,50");
+ensureAccountSnapshot(bancoVerde.id, today, "0,00");
+ensureReserve("Reserva de Emergência", "3500,00");
+ensureReserve("Equipamentos Demo", "750,00");
+ensureStock("DEMO3", "Energia Demo S.A.", 10, "1000,00");
+ensureStock("VRDE4", "Varejo Verde Demo", 20, "900,00");
+ensureCrypto("Bitcoin", 0.005, "1500,00");
+ensureCrypto("Ethereum", 0.05, "1000,00");
+ensureDailyNetWorthSnapshot(today, parseCurrencyToCents("15000,00"));
 
-ensureAccountSnapshot(mercadoPagoCc.id, new Date().toISOString().slice(0, 10), "1984,21");
-ensureAccountSnapshot(nuBankCc.id, new Date().toISOString().slice(0, 10), "0,00");
-ensureReserve("Reserva de emergência", "3806,69");
-ensureReserve("Notebook", "695,93");
-ensureStock("MELI34", "Mercado Livre", 1, "141,68");
-ensureStock("BABA34", "Alibaba", 1, "118,00");
-ensureCrypto("Bitcoin", 0.00032967, "239,71");
-ensureCrypto("Ethereum", 0.02030612, "232,36");
-ensureDailyNetWorthSnapshot(new Date().toISOString().slice(0, 10), parseCurrencyToCents("12856,52"));
-
-console.log("Seed concluída.");
+console.log("Seed sintética concluída (dataset de demonstração).");

@@ -90,7 +90,7 @@ const cryptoRowSchema = z.object({
 });
 
 const installmentRowSchema = z.object({
-  cartao: z.enum(["nubank", "mercadopago"]),
+  cartao: z.string().min(1),
   data_vencimento_iso: z.string().min(10),
   descricao_compra: z.string().min(1),
   valor_parcela_centavos: z.string().min(1),
@@ -101,7 +101,7 @@ const installmentRowSchema = z.object({
 });
 
 const billRowSchema = z.object({
-  cartao: z.enum(["nubank", "mercadopago"]),
+  cartao: z.string().min(1),
   data_vencimento_iso: z.string().min(10),
   valor_total_centavos: z.string().min(1)
 });
@@ -220,12 +220,12 @@ function humanSummaryKey(fileName: string) {
     .replace(/_/g, " ");
 }
 
-function ensureCreditCard(cardKey: "nubank" | "mercadopago") {
-  const wanted = cardKey === "nubank"
-    ? { name: "Nubank", slug: "nubank", closeDay: 18, dueDay: 25, color: "#9900ff" }
-    : { name: "MercadoPago", slug: "mercadopago", closeDay: 8, dueDay: 15, color: "#00bbfe" };
-  const existing = db.select().from(creditCards).where(eq(creditCards.slug, wanted.slug)).get();
+function ensureCreditCard(cardKey: string) {
+  const slug = slugify(cardKey);
+  const existing = db.select().from(creditCards).where(eq(creditCards.slug, slug)).get();
   if (existing) return existing;
+
+  const wanted = { name: cardKey, slug, closeDay: 20, dueDay: 28, color: "#0ea5e9" };
 
   const settlement = getOrCreateSettlementAccount(cardKey);
   const now = nowTs();
@@ -248,8 +248,8 @@ function ensureCreditCard(cardKey: "nubank" | "mercadopago") {
   return db.select().from(creditCards).where(eq(creditCards.id, id)).get()!;
 }
 
-function getOrCreateSettlementAccount(cardKey: "nubank" | "mercadopago") {
-  const targetBank = cardKey === "nubank" ? "NuBank" : "MercadoPago";
+function getOrCreateSettlementAccount(cardKey: string) {
+  const targetBank = cardKey;
   const existing = db.select().from(accounts).all().find((row) => row.name === `${targetBank} CC` || (row.institution === targetBank && row.type === "checking"));
   if (existing) return existing;
   const now = nowTs();
@@ -261,7 +261,7 @@ function getOrCreateSettlementAccount(cardKey: "nubank" | "mercadopago") {
     type: "checking",
     institution: targetBank,
     openingBalanceCents: 0,
-    color: cardKey === "nubank" ? "#9900ff" : "#00bbfe",
+    color: "#0ea5e9",
     notes: "Conta criada automaticamente para liquidar faturas importadas.",
     includeInNetWorth: true,
     isArchived: false,
@@ -778,29 +778,29 @@ export function expectedCsvFiles() {
 }
 
 export function seedProjectionRulesIfMissing() {
-  const mercadoPago = db.select().from(accounts).all().find((item) => item.name === "MercadoPago CC" || item.institution === "MercadoPago") || db.select().from(accounts).all()[0];
-  const nubank = db.select().from(accounts).all().find((item) => item.name === "NuBank CC" || item.institution === "NuBank") || mercadoPago;
-  if (!mercadoPago || !nubank) return;
+  const primary = db.select().from(accounts).all().find((item) => item.name === "Banco Azul CC") || db.select().from(accounts).all()[0];
+  const secondary = db.select().from(accounts).all().find((item) => item.name === "Banco Verde CC") || primary;
+  if (!primary || !secondary) return;
 
   const definitions = [
     {
-      title: "Mesada Olga",
-      accountId: mercadoPago.id,
+      title: "Bônus Mensal Demo",
+      accountId: primary.id,
       amountCents: parseCurrencyToCents("1000,00"),
       nextRunOn: firstBusinessDayAfter12(new Date().getFullYear(), new Date().getMonth()),
       notes: "FIRST_BUSINESS_DAY_AFTER_12"
     },
     {
-      title: "Internet/GloboPlay",
-      accountId: mercadoPago.id,
-      amountCents: parseCurrencyToCents("79,89"),
+      title: "Internet Demo",
+      accountId: primary.id,
+      amountCents: parseCurrencyToCents("89,90"),
       nextRunOn: `${isoMonth(todayIso())}-21`,
       notes: ""
     },
     {
-      title: "SmartFit",
-      accountId: nubank.id,
-      amountCents: parseCurrencyToCents("149,90"),
+      title: "Academia Corpo",
+      accountId: secondary.id,
+      amountCents: parseCurrencyToCents("119,90"),
       nextRunOn: `${isoMonth(todayIso())}-25`,
       notes: "CARD_RECURRING"
     }
@@ -814,7 +814,7 @@ export function seedProjectionRulesIfMissing() {
       accountId: definition.accountId,
       categoryId: null,
       title: definition.title,
-      direction: definition.title === "Mesada Olga" ? "income" : "expense",
+      direction: definition.title === "Bônus Mensal Demo" ? "income" : "expense",
       frequency: "monthly",
       amountCents: definition.amountCents,
       startsOn: definition.nextRunOn,

@@ -47,7 +47,7 @@ export default function CardsPage() {
           <CardContent>
             <form action={createCardPurchaseAction} className="grid gap-4 md:grid-cols-2">
               <label className="grid gap-2 text-sm"><span>Cartão</span><Select name="creditCardId"><option value="">Selecione o cartão</option>{cards.map((card) => <option key={card.id} value={card.id}>{card.name}</option>)}</Select></label>
-              <label className="grid gap-2 text-sm"><span>Descrição</span><Input name="description" placeholder="Monitor, SmartFit, tênis..." /></label>
+              <label className="grid gap-2 text-sm"><span>Descrição</span><Input name="description" placeholder="Monitor, academia, tênis..." /></label>
               <label className="grid gap-2 text-sm"><span>Data da compra</span><Input name="purchaseDate" type="date" defaultValue={new Date().toISOString().slice(0, 10)} /></label>
               <label className="grid gap-2 text-sm"><span>Valor total</span><Input name="amount" placeholder="0,00" /></label>
               <label className="grid gap-2 text-sm"><span>Número de parcelas</span><Input name="installmentCount" type="number" defaultValue={1} min={1} max={48} /></label>

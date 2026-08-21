@@ -107,7 +107,7 @@ export function getMoneyOnboardingDefaults() {
   return {
     source: "money" as const,
     initialSettings: {
-      userDisplayName: currentSettings.userDisplayName === "Você" ? "Felipe" : currentSettings.userDisplayName,
+      userDisplayName: currentSettings.userDisplayName === "Você" ? "Demo" : currentSettings.userDisplayName,
       baseCurrency: currentSettings.baseCurrency || getMoneyBootstrapDataset().currency,
       locale: currentSettings.locale || getMoneyBootstrapDataset().locale,
       themePreference: currentSettings.themePreference || "system",
@@ -256,7 +256,7 @@ export function bootstrapMoneyIntoDatabase(): MoneyBootstrapResult {
             limitTotalCents: seed.limitAmountCents,
             closeDay: seed.closeDay,
             dueDay: seed.dueDay,
-            color: slug.includes("nubank") ? "#7c3aed" : "#0ea5e9",
+            color: slug.includes("azul") ? "#0ea5e9" : "#22c55e",
             isArchived: false,
             createdAt: now,
             updatedAt: now

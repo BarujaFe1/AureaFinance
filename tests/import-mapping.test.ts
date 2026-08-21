@@ -52,9 +52,9 @@ describe("import mapping", () => {
     expect(detected).toBe("net_worth_timeseries");
   });
 
-  it("detecta aba custom_planner pelo nome richard", () => {
+  it("detecta aba custom_planner pelo nome planejamento", () => {
     const detected = detectEntityFromSheet({
-      name: "Richard",
+      name: "Planejamento Mensal",
       rowCount: 10,
       columnCount: 3,
       sampleHeaders: []

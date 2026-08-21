@@ -50,7 +50,7 @@ export default function ImportPage() {
             </div>
 
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--secondary)] p-4 text-sm text-[var(--muted-foreground)]">
-              <p><strong className="text-[var(--foreground)]">Mapeamento principal:</strong> Visão Geral → contas/saldos/patrimônio, Cartões → faturas e parcelas futuras, Richard → recorrências fixas, Registro Diário → pista para séries históricas e Acompanhamento Mensal → base do ledger de caixa.</p>
+              <p><strong className="text-[var(--foreground)]">Mapeamento principal:</strong> Visão Geral → contas/saldos/patrimônio, Cartões → faturas e parcelas futuras, Planejamento Mensal → recorrências fixas, Registro Diário → pista para séries históricas e Acompanhamento Mensal → base do ledger de caixa.</p>
             </div>
 
             <div className="flex flex-wrap gap-3">

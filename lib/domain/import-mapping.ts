@@ -20,7 +20,7 @@ export function detectEntityFromSheet(sheet: SheetInventory): DetectedEntity {
   if (name.includes("resumo do investimento")) return "investment_summary";
   if (name.includes("registro diário de investimentos") || name.includes("registro diario de investimentos")) return "net_worth_timeseries";
   if (name.includes("registro diário") || name.includes("registro diario")) return "daily_balance_series";
-  if (name.includes("richard")) return "custom_planner";
+  if (name.includes("planejamento") || name.includes("planner")) return "custom_planner";
   if (headers.includes("valor") && headers.includes("data")) return "accounts_ledger";
   return "unknown";
 }

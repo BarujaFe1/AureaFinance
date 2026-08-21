@@ -1,3 +1,14 @@
+/**
+ * Synthetic bootstrap dataset for the public demo.
+ *
+ * Every account, card, bill, position and amount below is fictional and was
+ * authored from scratch for this repository. It mirrors the structure of the
+ * original "Money" spreadsheet (sheet inventory, entities and grains) so the
+ * bootstrap flow exercises the same code paths, but no real financial data is
+ * reproduced. Bills reconcile with their entries and dashboard hints reconcile
+ * with the dataset sums.
+ */
+
 export type MoneyAccountSeed = {
   name: string;
   institution: string;
@@ -89,1502 +100,31 @@ export type MoneyAssetTradeSeed = {
   isCompleted: boolean;
 };
 
+export type MoneySheetInventoryEntry = {
+  name: string;
+  rows: number;
+  columns: number;
+  sampleHeaders: string[];
+};
+
+export type MoneyNetWorthSummarySeed = {
+  month: string;
+  reservesCents: number;
+  investmentsCents: number;
+  debtsCents: number;
+};
+
+export type MoneyDashboardHints = {
+  consolidatedAccountsCents: number;
+  openBillsCents: number;
+  nextRecurringWindowCents: number;
+};
+
 export type MoneyBootstrapDataset = {
-  "generatedAt": "2026-03-25",
-  "currency": "BRL",
-  "locale": "pt-BR",
-  "sheetInventory": [
-    {
-      "name": "1. Acompanhamento Mensal",
-      "rows": 1502,
-      "columns": 17,
-      "sampleHeaders": [
-        "Data:",
-        "Saldo de Hoje (25/03/2026)",
-        "941.54",
-        "-1281.65",
-        "Realidade do Dia (25/03) nos Próximos Meses",
-        "2026-03-25 00:00:00",
-        "1631.61",
-        "0"
-      ]
-    },
-    {
-      "name": "2. Visão Geral",
-      "rows": 1005,
-      "columns": 21,
-      "sampleHeaders": [
-        "Total",
-        "NuBank",
-        "Banco do Brasil",
-        "MercadoPago",
-        "Inter",
-        "Binance",
-        "NuBank",
-        "Ações:"
-      ]
-    },
-    {
-      "name": "3. Contas",
-      "rows": 363,
-      "columns": 68,
-      "sampleHeaders": [
-        "Água",
-        "BK1",
-        "2026-03-25 00:00:00",
-        "HOJE",
-        "-88.48000000000047",
-        "R",
-        "2026-01-01 00:00:00",
-        "MPInvest"
-      ]
-    },
-    {
-      "name": "4. Transações",
-      "rows": 150,
-      "columns": 12,
-      "sampleHeaders": [
-        "Ação:",
-        "CriptoMoeda:",
-        "Quantidade:",
-        "Data:",
-        "Horário:",
-        "Valor Inicial:",
-        "Valor Inicial p/Unid",
-        "Valor Final:"
-      ]
-    },
-    {
-      "name": "5. Cartões",
-      "rows": 97,
-      "columns": 16,
-      "sampleHeaders": [
-        "Cartão Nubank",
-        "Cartão MercadoPago",
-        "Cartão Nubank",
-        "Cartão MercadoPago"
-      ]
-    },
-    {
-      "name": "6. Richard",
-      "rows": 17,
-      "columns": 12,
-      "sampleHeaders": [
-        "Incluir no Mês Atual?",
-        "Incluir no Mês Seguinte?",
-        "Incluir no Mês Posterior ao seguinte?",
-        "Emoji",
-        "Nome da Conta:",
-        "Valor",
-        " *Março*\n\n Nubank: *R$ 566,25*\n - Violino (4/10) R$ 160,00\n - SmartFit R$ 149,90\n - Iphone 16e (2/12) R$ 256,35\n\n Mercado Pago: *R$ 53,50*\n - Airfryer (4/4) R$ 53,50\n\n  Aluguel: *R$ 601,83*\n Internet: *R$ 40,76*\n Micro-Ondas: *R$ 50,67*\n\n *Total Março: R$ 1.313,01*",
-        " *Abril*\n\n Nubank: *R$ 566,25*\n - Violino (5/10) R$ 160,00\n - SmartFit R$ 149,90\n - Iphone 16e (3/12) R$ 256,35\n\n Mercado Pago: *R$ 0,00*\n\n\n  Aluguel: *R$ 601,83*\n Internet: *R$ 40,76*\n Energia: *R$ 55,41*\n Micro-Ondas: *R$ 50,67*\n\n *Total Abril: R$ 1.314,91*"
-      ]
-    },
-    {
-      "name": "7. Resumo do Investimento",
-      "rows": 1,
-      "columns": 1,
-      "sampleHeaders": [
-        "Resumo do Investimento:\n--- Ações ---\nEquatorial Energia - EQTL3: Investido R$ 65,02 | Atual R$ 82,34\nOuro - GOLD11: Investido R$ 26,81 | Atual R$ 24,03\nMercadoLibre - MELI34: Investido R$ 206,07 | Atual R$ 141,68\nApple - AAPL34: Investido R$ 0,00 | Atual R$ 0,00\nTotal Ações: R$ 423,39  R$ 370,42\n--- Criptomoedas ---\nCriptomoedas:: Investido R$ Valor Investido: | Atual R$ Valor Atual:\nPi: Investido R$ 750,00 | Atual R$ 817,22\nBitcoin: Investido R$ 133,28 | Atual R$ 239,71\nEthereum: Investido R$ 427,24 | Atual R$ 232,36\nSolana: Investido R$ 386,07 | Atual R$ 183,10\nChainLink: Investido R$ 120,00 | Atual R$ 48,87\nRender: Investido R$ 54,00 | Atual R$ 40,05\nFartCoin: Investido R$ 29,00 | Atual R$ 19,54\nSui: Investido R$ 54,00 | Atual R$ 18,20\nCurve DAO: Investido R$ 28,25 | Atual R$ 18,14\nSAPIEN: Investido R$ 29,16 | Atual R$ 14,42\nUSDT: Investido R$ 0,00 | Atual R$ 0,00\nTotal Cripto: R$ 2011,00  R$ 1631,61\n--- Reservas ---\nReservas:: Investido R$ Valor Anterior: | Atual R$ Valor Atual:\nMeliDólar: Investido R$ 3731,43 | Atual R$ 3806,69\nCarta de Motorista: Investido R$ 2136,87 | Atual R$ 2139,03\nFuturo: Investido R$ 811,82 | Atual R$ 812,64\nNotebook: Investido R$ 695,23 | Atual R$ 695,93\nAções: Investido R$ 32,41 | Atual R$ 32,26\nCrypto: Investido R$ 32,23 | Atual R$ 32,44\nTotal Reservas: R$ 7439,99  R$ 7518,99\n--- Investimento Geral ---\nTotal Investido: R$ 9874,38 | Total Atual: R$ 9521,02\n--- Transações Recentes ---\nComprei 13 Alibaba - BABA34 no dia 28/08/2025  s 10:38:00. O valor de compra (p/unid): R$ 23,17. Atualmente (p/unid): R$ 23,60, gerando acréscimo de 1,87%.\nVendi 4 Alibaba - BABA34 no dia 02/09/2025  s 10:48:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,58, gerando lucro de 1,87%.\nVendi 2 Alibaba - BABA34 no dia 03/09/2025  s 10:23:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,57, gerando lucro de 1,87%.\nVendi 2 Alibaba - BABA34 no dia 04/09/2025  s 11:12:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 25,41, gerando lucro de 1,87%.\nComprei 0,83 ChainLink no dia 05/09/2025  s 14:58:00. O valor de compra (p/unid): R$ 119,67. Atualmente (p/unid): R$ 49,33, gerando decréscimo de 58,78%.\nComprei 2 MercadoLibre - MELI34 no dia 12/09/2025  s 11:08:00. O valor de compra (p/unid): R$ 103,00. Atualmente (p/unid): R$ 70,84, gerando decréscimo de 31,22%.\nComprei 0,01690952 Ethereum no dia 25/09/2025  s 07:18:28. O valor de compra (p/unid): R$ 19.683,59. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 41,87%.\nComprei 3,6 Sui no dia 10/10/2025  s 20:29:23. O valor de compra (p/unid): R$ 15,05. Atualmente (p/unid): R$ 5,06, gerando decréscimo de 66,37%.\nComprei 4,09 Render no dia 10/10/2025  s 20:29:58. O valor de compra (p/unid): R$ 13,43. Atualmente (p/unid): R$ 9,80, gerando decréscimo de 27,01%.\nComprei 0,33 Solana no dia 10/10/2025  s 02:54:21. O valor de compra (p/unid): R$ 1.018,00. Atualmente (p/unid): R$ 486,46, gerando decréscimo de 52,21%.\nComprei 0,0034 Ethereum no dia 25/03/2026  s 05:16:16. O valor de compra (p/unid): R$ 20.400,00. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 43,91%.\nComprei 35,4645 SAPIEN no dia 09/12/2025  s 05:31:50. O valor de compra (p/unid): R$ 0,83. Atualmente (p/unid): R$ 0,41, gerando decréscimo de 51,12%.\nComprei 14,8 Curve DAO no dia 15/12/2025  s 14:32:42. O valor de compra (p/unid): R$ 1,91. Atualmente (p/unid): R$ 1,23, gerando decréscimo de 35,79%.\nComprei 19,13824 FartCoin no dia 18/12/2025  s 08:04:51. O valor de compra (p/unid): R$ 1,52. Atualmente (p/unid): R$ 1,02, gerando decréscimo de 32,62%."
-      ]
-    },
-    {
-      "name": "8. Registro Diário",
-      "rows": 1162,
-      "columns": 8,
-      "sampleHeaders": [
-        "2025-04-20 00:00:00",
-        "10:08:48",
-        "2528.1"
-      ]
-    },
-    {
-      "name": "9. Registro Diário de Investime",
-      "rows": 1199,
-      "columns": 12,
-      "sampleHeaders": [
-        "2025-08-27 00:00:00",
-        "08:36:27",
-        "7346.89",
-        "110.03",
-        "272.78",
-        "7729.7",
-        "7518.99"
-      ]
-    }
-  ],
-  "accounts": [
-    {
-      "name": "NuBank CC",
-      "institution": "NuBank",
-      "type": "checking",
-      "openingBalanceCents": 23,
-      "includeInNetWorth": true,
-      "notes": "Conta corrente identificada na aba Visão Geral."
-    },
-    {
-      "name": "Banco do Brasil CC",
-      "institution": "Banco do Brasil",
-      "type": "checking",
-      "openingBalanceCents": 1425,
-      "includeInNetWorth": true,
-      "notes": "Conta corrente identificada na aba Visão Geral."
-    },
-    {
-      "name": "MercadoPago CC",
-      "institution": "MercadoPago",
-      "type": "checking",
-      "openingBalanceCents": 98952,
-      "includeInNetWorth": true,
-      "notes": "Conta corrente principal com liquidez mais alta na planilha."
-    },
-    {
-      "name": "Inter CDI",
-      "institution": "Inter",
-      "type": "savings",
-      "openingBalanceCents": 2048,
-      "includeInNetWorth": true,
-      "notes": "Conta/caixa de liquidez no Inter."
-    },
-    {
-      "name": "MPInvest",
-      "institution": "MercadoPago",
-      "type": "reserve",
-      "openingBalanceCents": 751899,
-      "includeInNetWorth": true,
-      "notes": "Reserva identificada como MPInvest."
-    },
-    {
-      "name": "NuInvest",
-      "institution": "NuBank",
-      "type": "investment",
-      "openingBalanceCents": 37042,
-      "includeInNetWorth": true,
-      "notes": "Carteira de ações ligada ao ecossistema Nubank."
-    },
-    {
-      "name": "Binance",
-      "institution": "Binance",
-      "type": "investment",
-      "openingBalanceCents": 163161,
-      "includeInNetWorth": true,
-      "notes": "Carteira cripto consolidada."
-    }
-  ],
-  "cards": [
-    {
-      "name": "Cartão Nubank",
-      "brand": "Nubank",
-      "network": "Mastercard",
-      "limitAmountCents": 300000,
-      "closeDay": 18,
-      "dueDay": 25,
-      "settlementAccountName": "NuBank CC"
-    },
-    {
-      "name": "Cartão MercadoPago",
-      "brand": "Mercado Pago",
-      "network": "Visa",
-      "limitAmountCents": 150000,
-      "closeDay": 8,
-      "dueDay": 15,
-      "settlementAccountName": "MercadoPago CC"
-    }
-  ],
-  "recurring": [
-    {
-      "title": "Mesada",
-      "amountCents": 100000,
-      "direction": "income",
-      "frequency": "monthly",
-      "startsOn": "2026-01-12",
-      "nextRunOn": "2026-04-12",
-      "accountName": "MercadoPago CC",
-      "notes": "Reconhecido pela repetição mensal na aba Contas."
-    },
-    {
-      "title": "MPInvest",
-      "amountCents": 8000,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-01-01",
-      "nextRunOn": "2026-04-01",
-      "accountName": "MercadoPago CC",
-      "notes": "Aporte mensal identificado na planilha Money."
-    },
-    {
-      "title": "Notebook Futuro",
-      "amountCents": 21012,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-01-26",
-      "nextRunOn": "2026-04-25",
-      "accountName": "MercadoPago CC",
-      "notes": "Objetivo/reserva recorrente identificado na planilha."
-    },
-    {
-      "title": "Aluguel",
-      "amountCents": 60183,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-03-05",
-      "nextRunOn": "2026-04-05",
-      "accountName": "MercadoPago CC",
-      "notes": "Compromisso fixo da aba Richard."
-    },
-    {
-      "title": "Internet",
-      "amountCents": 4076,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-03-10",
-      "nextRunOn": "2026-04-10",
-      "accountName": "MercadoPago CC",
-      "notes": "Compromisso fixo da aba Richard."
-    },
-    {
-      "title": "Energia",
-      "amountCents": 5541,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-04-19",
-      "nextRunOn": "2026-04-19",
-      "accountName": "MercadoPago CC",
-      "notes": "Compromisso fixo inferido com revisão assistida."
-    },
-    {
-      "title": "Micro-Ondas",
-      "amountCents": 5067,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-03-20",
-      "nextRunOn": "2026-04-20",
-      "accountName": "MercadoPago CC",
-      "notes": "Parcela fixa destacada na aba Richard."
-    }
-  ],
-  "cardBills": [
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-03",
-      "dueOn": "2026-03-15",
-      "closesOn": "2026-03-08",
-      "totalAmountCents": 24642
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-04",
-      "dueOn": "2026-04-15",
-      "closesOn": "2026-04-08",
-      "totalAmountCents": 19311
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-05",
-      "dueOn": "2026-05-15",
-      "closesOn": "2026-05-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-06",
-      "dueOn": "2026-06-15",
-      "closesOn": "2026-06-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-07",
-      "dueOn": "2026-07-15",
-      "closesOn": "2026-07-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-08",
-      "dueOn": "2026-08-15",
-      "closesOn": "2026-08-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-09",
-      "dueOn": "2026-09-15",
-      "closesOn": "2026-09-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-10",
-      "dueOn": "2026-10-15",
-      "closesOn": "2026-10-08",
-      "totalAmountCents": 10012
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-11",
-      "dueOn": "2026-11-15",
-      "closesOn": "2026-11-08",
-      "totalAmountCents": 10012
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-12",
-      "dueOn": "2026-12-15",
-      "closesOn": "2026-12-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-01",
-      "dueOn": "2027-01-15",
-      "closesOn": "2027-01-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-02",
-      "dueOn": "2027-02-15",
-      "closesOn": "2027-02-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-03",
-      "dueOn": "2027-03-15",
-      "closesOn": "2027-03-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-04",
-      "dueOn": "2027-04-15",
-      "closesOn": "2027-04-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-05",
-      "dueOn": "2027-05-15",
-      "closesOn": "2027-05-08",
-      "totalAmountCents": 3348
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-03",
-      "dueOn": "2026-03-25",
-      "closesOn": "2026-03-18",
-      "totalAmountCents": 99034
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-04",
-      "dueOn": "2026-04-25",
-      "closesOn": "2026-04-18",
-      "totalAmountCents": 67224
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-05",
-      "dueOn": "2026-05-25",
-      "closesOn": "2026-05-18",
-      "totalAmountCents": 67224
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-06",
-      "dueOn": "2026-06-25",
-      "closesOn": "2026-06-18",
-      "totalAmountCents": 68071
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-07",
-      "dueOn": "2026-07-25",
-      "closesOn": "2026-07-18",
-      "totalAmountCents": 56625
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-08",
-      "dueOn": "2026-08-25",
-      "closesOn": "2026-08-18",
-      "totalAmountCents": 56625
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-09",
-      "dueOn": "2026-09-25",
-      "closesOn": "2026-09-18",
-      "totalAmountCents": 41635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-10",
-      "dueOn": "2026-10-25",
-      "closesOn": "2026-10-18",
-      "totalAmountCents": 25635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-11",
-      "dueOn": "2026-11-25",
-      "closesOn": "2026-11-18",
-      "totalAmountCents": 25635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-12",
-      "dueOn": "2026-12-25",
-      "closesOn": "2026-12-18",
-      "totalAmountCents": 25635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2027-01",
-      "dueOn": "2027-01-25",
-      "closesOn": "2027-01-18",
-      "totalAmountCents": 25635
-    }
-  ],
-  "cardEntries": [
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Tablet (12/12)",
-      "amountCents": 15000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Airfryer (4/4)",
-      "amountCents": 5350,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Violino (4/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Shorts (5/6)",
-      "amountCents": 1365,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Tenis - Darter Pro (3/5)",
-      "amountCents": 3599,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Sapato (3/4)",
-      "amountCents": 1898,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Mochila Mizuno (3/3)",
-      "amountCents": 1828,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Monitor (4/18)",
-      "amountCents": 3332,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Bicicleta (2/15)",
-      "amountCents": 2797,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "UltraBoost 5 - Netshoes (2/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Cadeira (2/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Iphone 16e (2/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Terno (2/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Uber (1/1)",
-      "amountCents": 8733,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Shorts (2/3)",
-      "amountCents": 2172,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Mouse (1/1)",
-      "amountCents": 6249,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Bicicleta (3/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "Violino (5/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Shorts (6/6)",
-      "amountCents": 1365,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "Tenis - Darter Pro (4/5)",
-      "amountCents": 3599,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Sapato (4/4)",
-      "amountCents": 1898,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Monitor (5/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "UltraBoost 5 - Netshoes (3/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Cadeira (3/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "Iphone 16e (3/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Terno (3/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Shorts (3/3)",
-      "amountCents": 2172,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "Violino (6/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "Tenis - Darter Pro (5/5)",
-      "amountCents": 3599,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Bicicleta (4/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Monitor (6/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "UltraBoost 5 - Netshoes (4/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Cadeira (4/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "Iphone 16e (4/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Terno (4/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "Violino (7/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Bicicleta (5/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "Cadeira Gamer (6/6)",
-      "amountCents": 4446,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Monitor (7/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Cadeira (5/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "UltraBoost 5 - Netshoes (5/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Terno (5/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "Iphone 16e (5/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Bicicleta (6/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-07-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Monitor (8/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-07-25",
-      "description": "Violino (8/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Cadeira (6/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-07-25",
-      "description": "Iphone 16e (6/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Terno (6/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-08-25",
-      "description": "Violino (9/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Bicicleta (7/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-08-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Monitor (9/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-08-25",
-      "description": "Iphone 16e (7/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Cadeira (7/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Terno (7/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-09-25",
-      "description": "Violino (10/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-09-25",
-      "description": "Iphone 16e (8/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Bicicleta (8./15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Monitor (10/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-10-25",
-      "description": "Iphone 16e (9/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Cadeira (8/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Terno (8/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-11-25",
-      "description": "Iphone 16e (10/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-10-15",
-      "description": "Bicicleta (9/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-12-25",
-      "description": "Iphone 16e (11/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-10-15",
-      "description": "Monitor (11/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2027-01-25",
-      "description": "Iphone 16e (12/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-10-15",
-      "description": "Terno (9/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-11-15",
-      "description": "Bicicleta (10/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-11-15",
-      "description": "Monitor (12/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-11-15",
-      "description": "Terno (10/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-12-15",
-      "description": "Bicicleta (11/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-12-15",
-      "description": "Monitor (13/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-01-15",
-      "description": "Monitor (14/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-01-15",
-      "description": "Bicicleta (12/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-02-15",
-      "description": "Monitor (15/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-02-15",
-      "description": "Bicicleta (13/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-03-15",
-      "description": "Monitor (16/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-03-15",
-      "description": "Bicicleta (14/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-04-15",
-      "description": "Bicicleta (15/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-04-15",
-      "description": "Monitor (17/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-05-15",
-      "description": "Monitor (18/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    }
-  ],
-  "netWorthSummary": {
-    "month": "2026-03",
-    "reservesCents": 751899,
-    "investmentsCents": 200203,
-    "debtsCents": 118344
-  },
-  "reserves": [
-    {
-      "name": "MeliDólar",
-      "investedCents": 305084,
-      "previousValueCents": 373143,
-      "currentValueCents": 380669,
-      "totalProfitCents": 75585,
-      "yieldTotalPercent": 0.2477514389,
-      "monthlyProfitCents": 7526,
-      "yieldMonthlyPercent": 0.02016921127
-    },
-    {
-      "name": "Carta de Motorista",
-      "investedCents": 150000,
-      "previousValueCents": 213687,
-      "currentValueCents": 213903,
-      "totalProfitCents": 63903,
-      "yieldTotalPercent": 0.42602,
-      "monthlyProfitCents": 216,
-      "yieldMonthlyPercent": 0.001010824243
-    },
-    {
-      "name": "Futuro",
-      "investedCents": 62000,
-      "previousValueCents": 81182,
-      "currentValueCents": 81264,
-      "totalProfitCents": 19264,
-      "yieldTotalPercent": 0.3107096774,
-      "monthlyProfitCents": 82,
-      "yieldMonthlyPercent": 0.001010076125
-    },
-    {
-      "name": "Notebook",
-      "investedCents": 215000,
-      "previousValueCents": 69523,
-      "currentValueCents": 69593,
-      "totalProfitCents": -145407,
-      "yieldTotalPercent": -0.6763116279,
-      "monthlyProfitCents": 70,
-      "yieldMonthlyPercent": 0.001006861039
-    },
-    {
-      "name": "Ações",
-      "investedCents": 1600,
-      "previousValueCents": 3241,
-      "currentValueCents": 3226,
-      "totalProfitCents": 1626,
-      "yieldTotalPercent": 1.01625,
-      "monthlyProfitCents": -15,
-      "yieldMonthlyPercent": -0.004628201172
-    },
-    {
-      "name": "Crypto",
-      "investedCents": 1600,
-      "previousValueCents": 3223,
-      "currentValueCents": 3244,
-      "totalProfitCents": 1644,
-      "yieldTotalPercent": 1.0275,
-      "monthlyProfitCents": 21,
-      "yieldMonthlyPercent": 0.006515668632
-    }
-  ],
-  "stockPositions": [
-    {
-      "ticker": "AMBP3",
-      "fullName": "Ambipar - AMBP3",
-      "quantity": 19,
-      "investedCents": 969,
-      "previousCents": 399,
-      "currentCents": 437,
-      "resultTotalCents": -532,
-      "rentabilityTotalPercent": -0.5490196078
-    },
-    {
-      "ticker": "BABA34",
-      "fullName": "Alibaba - BABA34",
-      "quantity": 5,
-      "investedCents": 11580,
-      "previousCents": 11870,
-      "currentCents": 11800,
-      "resultTotalCents": 220,
-      "rentabilityTotalPercent": 0.01899827288
-    },
-    {
-      "ticker": "EQTL3",
-      "fullName": "Equatorial Energia - EQTL3",
-      "quantity": 2,
-      "investedCents": 6502,
-      "previousCents": 8272,
-      "currentCents": 8234,
-      "resultTotalCents": 1732,
-      "rentabilityTotalPercent": 0.2663795755
-    },
-    {
-      "ticker": "GOLD11",
-      "fullName": "Ouro - GOLD11",
-      "quantity": 1,
-      "investedCents": 2681,
-      "previousCents": 2396,
-      "currentCents": 2403,
-      "resultTotalCents": -278,
-      "rentabilityTotalPercent": -0.103692652
-    },
-    {
-      "ticker": "MELI34",
-      "fullName": "MercadoLibre - MELI34",
-      "quantity": 2,
-      "investedCents": 20607,
-      "previousCents": 14600,
-      "currentCents": 14168,
-      "resultTotalCents": -6439,
-      "rentabilityTotalPercent": -0.3124666376
-    },
-    {
-      "ticker": "AAPL34",
-      "fullName": "Apple - AAPL34",
-      "quantity": 5,
-      "investedCents": 0,
-      "previousCents": 0,
-      "currentCents": 0,
-      "resultTotalCents": 0,
-      "rentabilityTotalPercent": null
-    },
-    {
-      "ticker": "EGIE3",
-      "fullName": "Engie Brasil - EGIE3",
-      "quantity": 0,
-      "investedCents": 0,
-      "previousCents": 0,
-      "currentCents": 0,
-      "resultTotalCents": 0,
-      "rentabilityTotalPercent": null
-    }
-  ],
-  "cryptoPositions": [
-    {
-      "name": "Pi",
-      "quantity": 829.0,
-      "investedCents": 75000,
-      "previousCents": 81621,
-      "currentCents": 81722,
-      "totalProfitCents": 6722
-    },
-    {
-      "name": "Bitcoin",
-      "quantity": 0.00032967,
-      "investedCents": 13328,
-      "previousCents": 23887,
-      "currentCents": 23971,
-      "totalProfitCents": 10643
-    },
-    {
-      "name": "Ethereum",
-      "quantity": 0.02030612,
-      "investedCents": 42724,
-      "previousCents": 23115,
-      "currentCents": 23236,
-      "totalProfitCents": -19488
-    },
-    {
-      "name": "Solana",
-      "quantity": 0.37639607,
-      "investedCents": 38607,
-      "previousCents": 18153,
-      "currentCents": 18310,
-      "totalProfitCents": -20297
-    },
-    {
-      "name": "ChainLink",
-      "quantity": 0.99073401,
-      "investedCents": 12000,
-      "previousCents": 4810,
-      "currentCents": 4887,
-      "totalProfitCents": -7113
-    },
-    {
-      "name": "Render",
-      "quantity": 4.08591,
-      "investedCents": 5400,
-      "previousCents": 3727,
-      "currentCents": 4005,
-      "totalProfitCents": -1395
-    },
-    {
-      "name": "FartCoin",
-      "quantity": 19.13824,
-      "investedCents": 2900,
-      "previousCents": 1812,
-      "currentCents": 1954,
-      "totalProfitCents": -946
-    },
-    {
-      "name": "Sui",
-      "quantity": 3.5964,
-      "investedCents": 5400,
-      "previousCents": 1800,
-      "currentCents": 1820,
-      "totalProfitCents": -3580
-    },
-    {
-      "name": "Curve DAO",
-      "quantity": 14.8,
-      "investedCents": 2824,
-      "previousCents": 1751,
-      "currentCents": 1814,
-      "totalProfitCents": -1010
-    },
-    {
-      "name": "SAPIEN",
-      "quantity": 35.4645,
-      "investedCents": 2916,
-      "previousCents": 1466,
-      "currentCents": 1442,
-      "totalProfitCents": -1474
-    },
-    {
-      "name": "USDT",
-      "quantity": 15.98141462,
-      "investedCents": 0,
-      "previousCents": 0,
-      "currentCents": 0,
-      "totalProfitCents": 0
-    }
-  ],
-  "assetTrades": [
-    {
-      "action": "compra",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 13.0,
-      "tradeDate": "2025-08-28",
-      "totalInitialCents": 30118,
-      "pricePerUnitInitialCents": 2317,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.01865993758,
-      "descriptionText": "Comprei 13 Alibaba - BABA34 no dia 28/08/2025  s 10:38:00. O valor de compra (p/unid): R$ 23,17. Atualmente (p/unid): R$ 23,60, gerando acréscimo de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "venda",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 4.0,
-      "tradeDate": "2025-09-02",
-      "totalInitialCents": 10632,
-      "pricePerUnitInitialCents": 2658,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.1472873365,
-      "descriptionText": "Vendi 4 Alibaba - BABA34 no dia 02/09/2025  s 10:48:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,58, gerando lucro de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "venda",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 2.0,
-      "tradeDate": "2025-09-03",
-      "totalInitialCents": 5314,
-      "pricePerUnitInitialCents": 2657,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.1468557009,
-      "descriptionText": "Vendi 2 Alibaba - BABA34 no dia 03/09/2025  s 10:23:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,57, gerando lucro de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "venda",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 2.0,
-      "tradeDate": "2025-09-04",
-      "totalInitialCents": 5082,
-      "pricePerUnitInitialCents": 2541,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.09678597516,
-      "descriptionText": "Vendi 2 Alibaba - BABA34 no dia 04/09/2025  s 11:12:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 25,41, gerando lucro de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "ChainLink",
-      "quantity": 0.83,
-      "tradeDate": "2025-09-05",
-      "totalInitialCents": 9933,
-      "pricePerUnitInitialCents": 11967,
-      "totalCurrentCents": 4887,
-      "pricePerUnitCurrentCents": 4933,
-      "yieldPercent": -0.587804848,
-      "descriptionText": "Comprei 0,83 ChainLink no dia 05/09/2025  s 14:58:00. O valor de compra (p/unid): R$ 119,67. Atualmente (p/unid): R$ 49,33, gerando decréscimo de 58,78%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "MercadoLibre - MELI34",
-      "quantity": 2.0,
-      "tradeDate": "2025-09-12",
-      "totalInitialCents": 20600,
-      "pricePerUnitInitialCents": 10300,
-      "totalCurrentCents": 14168,
-      "pricePerUnitCurrentCents": 7084,
-      "yieldPercent": -0.3122330097,
-      "descriptionText": "Comprei 2 MercadoLibre - MELI34 no dia 12/09/2025  s 11:08:00. O valor de compra (p/unid): R$ 103,00. Atualmente (p/unid): R$ 70,84, gerando decréscimo de 31,22%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Ethereum",
-      "quantity": 0.01690952,
-      "tradeDate": "2025-09-25",
-      "totalInitialCents": 33284,
-      "pricePerUnitInitialCents": 1968359,
-      "totalCurrentCents": 23236,
-      "pricePerUnitCurrentCents": 1144286,
-      "yieldPercent": -0.4186600274,
-      "descriptionText": "Comprei 0,01690952 Ethereum no dia 25/09/2025  s 07:18:28. O valor de compra (p/unid): R$ 19.683,59. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 41,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Sui",
-      "quantity": 3.6,
-      "tradeDate": "2025-10-10",
-      "totalInitialCents": 5418,
-      "pricePerUnitInitialCents": 1505,
-      "totalCurrentCents": 1820,
-      "pricePerUnitCurrentCents": 506,
-      "yieldPercent": -0.6637464338,
-      "descriptionText": "Comprei 3,6 Sui no dia 10/10/2025  s 20:29:23. O valor de compra (p/unid): R$ 15,05. Atualmente (p/unid): R$ 5,06, gerando decréscimo de 66,37%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Render",
-      "quantity": 4.09,
-      "tradeDate": "2025-10-10",
-      "totalInitialCents": 5493,
-      "pricePerUnitInitialCents": 1343,
-      "totalCurrentCents": 4005,
-      "pricePerUnitCurrentCents": 980,
-      "yieldPercent": -0.2701431112,
-      "descriptionText": "Comprei 4,09 Render no dia 10/10/2025  s 20:29:58. O valor de compra (p/unid): R$ 13,43. Atualmente (p/unid): R$ 9,80, gerando decréscimo de 27,01%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Solana",
-      "quantity": 0.33,
-      "tradeDate": "2025-10-10",
-      "totalInitialCents": 33594,
-      "pricePerUnitInitialCents": 101800,
-      "totalCurrentCents": 18310,
-      "pricePerUnitCurrentCents": 48646,
-      "yieldPercent": -0.5221457136,
-      "descriptionText": "Comprei 0,33 Solana no dia 10/10/2025  s 02:54:21. O valor de compra (p/unid): R$ 1.018,00. Atualmente (p/unid): R$ 486,46, gerando decréscimo de 52,21%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Ethereum",
-      "quantity": 0.0034,
-      "tradeDate": "2026-03-25",
-      "totalInitialCents": 6936,
-      "pricePerUnitInitialCents": 2040000,
-      "totalCurrentCents": 23236,
-      "pricePerUnitCurrentCents": 1144286,
-      "yieldPercent": -0.4390757034,
-      "descriptionText": "Comprei 0,0034 Ethereum no dia 25/03/2026  s 05:16:16. O valor de compra (p/unid): R$ 20.400,00. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 43,91%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "SAPIEN",
-      "quantity": 35.4645,
-      "tradeDate": "2025-12-09",
-      "totalInitialCents": 2950,
-      "pricePerUnitInitialCents": 83,
-      "totalCurrentCents": 1442,
-      "pricePerUnitCurrentCents": 41,
-      "yieldPercent": -0.5111864407,
-      "descriptionText": "Comprei 35,4645 SAPIEN no dia 09/12/2025  s 05:31:50. O valor de compra (p/unid): R$ 0,83. Atualmente (p/unid): R$ 0,41, gerando decréscimo de 51,12%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Curve DAO",
-      "quantity": 14.8,
-      "tradeDate": "2025-12-15",
-      "totalInitialCents": 2825,
-      "pricePerUnitInitialCents": 191,
-      "totalCurrentCents": 1814,
-      "pricePerUnitCurrentCents": 123,
-      "yieldPercent": -0.3578761062,
-      "descriptionText": "Comprei 14,8 Curve DAO no dia 15/12/2025  s 14:32:42. O valor de compra (p/unid): R$ 1,91. Atualmente (p/unid): R$ 1,23, gerando decréscimo de 35,79%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "FartCoin",
-      "quantity": 19.13824,
-      "tradeDate": "2025-12-18",
-      "totalInitialCents": 2900,
-      "pricePerUnitInitialCents": 152,
-      "totalCurrentCents": 1954,
-      "pricePerUnitCurrentCents": 102,
-      "yieldPercent": -0.3262068966,
-      "descriptionText": "Comprei 19,13824 FartCoin no dia 18/12/2025  s 08:04:51. O valor de compra (p/unid): R$ 1,52. Atualmente (p/unid): R$ 1,02, gerando decréscimo de 32,62%.",
-      "isCompleted": true
-    }
-  ],
-  "dashboardHints": {
-    "consolidatedAccountsCents": 1054550,
-    "openBillsCents": 118344,
-    "nextRecurringWindowCents": 103879
-  }
-} & {
+  generatedAt: string;
+  currency: string;
+  locale: string;
+  sheetInventory: MoneySheetInventoryEntry[];
   accounts: MoneyAccountSeed[];
   cards: MoneyCardSeed[];
   recurring: MoneyRecurringSeed[];
@@ -1594,63 +134,63 @@ export type MoneyBootstrapDataset = {
   stockPositions: MoneyStockSeed[];
   cryptoPositions: MoneyCryptoSeed[];
   assetTrades: MoneyAssetTradeSeed[];
+  netWorthSummary: MoneyNetWorthSummarySeed;
+  dashboardHints: MoneyDashboardHints;
 };
 
 export const moneyBootstrapDataset = {
-  "generatedAt": "2026-03-25",
-  "currency": "BRL",
-  "locale": "pt-BR",
-  "sheetInventory": [
+  generatedAt: "2026-03-25",
+  currency: "BRL",
+  locale: "pt-BR",
+  sheetInventory: [
     {
-      "name": "1. Acompanhamento Mensal",
-      "rows": 1502,
-      "columns": 17,
-      "sampleHeaders": [
+      name: "1. Acompanhamento Mensal",
+      rows: 320,
+      columns: 17,
+      sampleHeaders: [
         "Data:",
         "Saldo de Hoje (25/03/2026)",
-        "941.54",
-        "-1281.65",
+        "4930.50",
+        "-1665.00",
         "Realidade do Dia (25/03) nos Próximos Meses",
         "2026-03-25 00:00:00",
-        "1631.61",
+        "12000.00",
         "0"
       ]
     },
     {
-      "name": "2. Visão Geral",
-      "rows": 1005,
-      "columns": 21,
-      "sampleHeaders": [
+      name: "2. Visão Geral",
+      rows: 210,
+      columns: 21,
+      sampleHeaders: [
         "Total",
-        "NuBank",
-        "Banco do Brasil",
-        "MercadoPago",
-        "Inter",
-        "Binance",
-        "NuBank",
+        "Banco Azul",
+        "Banco Verde",
+        "Carteira Digital",
+        "Corretora Demo",
         "Ações:"
       ]
     },
     {
-      "name": "3. Contas",
-      "rows": 363,
-      "columns": 68,
-      "sampleHeaders": [
-        "Água",
-        "BK1",
+      name: "3. Contas",
+      rows: 90,
+      columns: 68,
+      sampleHeaders: [
+        "Energia Demo",
+        "DEMO3",
         "2026-03-25 00:00:00",
         "HOJE",
-        "-88.48000000000047",
+        "-125.00",
         "R",
         "2026-01-01 00:00:00",
-        "MPInvest"
+        "CDBInvest"
       ]
     },
     {
-      "name": "4. Transações",
-      "rows": 150,
-      "columns": 12,
-      "sampleHeaders": [
+      name: "4. Transações",
+      rows: 40,
+      columns: 12,
+      sampleHeaders: [
         "Ação:",
         "CriptoMoeda:",
         "Quantidade:",
@@ -1662,1434 +202,375 @@ export const moneyBootstrapDataset = {
       ]
     },
     {
-      "name": "5. Cartões",
-      "rows": 97,
-      "columns": 16,
-      "sampleHeaders": [
-        "Cartão Nubank",
-        "Cartão MercadoPago",
-        "Cartão Nubank",
-        "Cartão MercadoPago"
+      name: "5. Cartões",
+      rows: 30,
+      columns: 16,
+      sampleHeaders: [
+        "Cartão Azul",
+        "Cartão Verde",
+        "Cartão Azul",
+        "Cartão Verde"
       ]
     },
     {
-      "name": "6. Richard",
-      "rows": 17,
-      "columns": 12,
-      "sampleHeaders": [
+      name: "6. Planejamento Mensal",
+      rows: 17,
+      columns: 12,
+      sampleHeaders: [
         "Incluir no Mês Atual?",
         "Incluir no Mês Seguinte?",
         "Incluir no Mês Posterior ao seguinte?",
         "Emoji",
         "Nome da Conta:",
         "Valor",
-        " *Março*\n\n Nubank: *R$ 566,25*\n - Violino (4/10) R$ 160,00\n - SmartFit R$ 149,90\n - Iphone 16e (2/12) R$ 256,35\n\n Mercado Pago: *R$ 53,50*\n - Airfryer (4/4) R$ 53,50\n\n  Aluguel: *R$ 601,83*\n Internet: *R$ 40,76*\n Micro-Ondas: *R$ 50,67*\n\n *Total Março: R$ 1.313,01*",
-        " *Abril*\n\n Nubank: *R$ 566,25*\n - Violino (5/10) R$ 160,00\n - SmartFit R$ 149,90\n - Iphone 16e (3/12) R$ 256,35\n\n Mercado Pago: *R$ 0,00*\n\n\n  Aluguel: *R$ 601,83*\n Internet: *R$ 40,76*\n Energia: *R$ 55,41*\n Micro-Ondas: *R$ 50,67*\n\n *Total Abril: R$ 1.314,91*"
+        " *Março*\n\n Cartão Azul: *R$ 450,00*\n - Notebook Demo (1/6) R$ 75,00\n - Academia Corpo R$ 120,00\n - Streaming Filmes R$ 30,00\n\n Cartão Verde: *R$ 120,00*\n - Streaming Música R$ 40,00\n - Jantar Demo R$ 80,00\n\n *Total Março: R$ 570,00*",
+        " *Abril*\n\n Cartão Azul: *R$ 300,00*\n - Notebook Demo (2/6) R$ 75,00\n - Academia Corpo R$ 120,00\n - Streaming Filmes R$ 30,00\n\n Cartão Verde: *R$ 90,00*\n - Streaming Música R$ 40,00\n - Delivery Demo R$ 50,00\n\n *Total Abril: R$ 390,00*"
       ]
     },
     {
-      "name": "7. Resumo do Investimento",
-      "rows": 1,
-      "columns": 1,
-      "sampleHeaders": [
-        "Resumo do Investimento:\n--- Ações ---\nEquatorial Energia - EQTL3: Investido R$ 65,02 | Atual R$ 82,34\nOuro - GOLD11: Investido R$ 26,81 | Atual R$ 24,03\nMercadoLibre - MELI34: Investido R$ 206,07 | Atual R$ 141,68\nApple - AAPL34: Investido R$ 0,00 | Atual R$ 0,00\nTotal Ações: R$ 423,39  R$ 370,42\n--- Criptomoedas ---\nCriptomoedas:: Investido R$ Valor Investido: | Atual R$ Valor Atual:\nPi: Investido R$ 750,00 | Atual R$ 817,22\nBitcoin: Investido R$ 133,28 | Atual R$ 239,71\nEthereum: Investido R$ 427,24 | Atual R$ 232,36\nSolana: Investido R$ 386,07 | Atual R$ 183,10\nChainLink: Investido R$ 120,00 | Atual R$ 48,87\nRender: Investido R$ 54,00 | Atual R$ 40,05\nFartCoin: Investido R$ 29,00 | Atual R$ 19,54\nSui: Investido R$ 54,00 | Atual R$ 18,20\nCurve DAO: Investido R$ 28,25 | Atual R$ 18,14\nSAPIEN: Investido R$ 29,16 | Atual R$ 14,42\nUSDT: Investido R$ 0,00 | Atual R$ 0,00\nTotal Cripto: R$ 2011,00  R$ 1631,61\n--- Reservas ---\nReservas:: Investido R$ Valor Anterior: | Atual R$ Valor Atual:\nMeliDólar: Investido R$ 3731,43 | Atual R$ 3806,69\nCarta de Motorista: Investido R$ 2136,87 | Atual R$ 2139,03\nFuturo: Investido R$ 811,82 | Atual R$ 812,64\nNotebook: Investido R$ 695,23 | Atual R$ 695,93\nAções: Investido R$ 32,41 | Atual R$ 32,26\nCrypto: Investido R$ 32,23 | Atual R$ 32,44\nTotal Reservas: R$ 7439,99  R$ 7518,99\n--- Investimento Geral ---\nTotal Investido: R$ 9874,38 | Total Atual: R$ 9521,02\n--- Transações Recentes ---\nComprei 13 Alibaba - BABA34 no dia 28/08/2025  s 10:38:00. O valor de compra (p/unid): R$ 23,17. Atualmente (p/unid): R$ 23,60, gerando acréscimo de 1,87%.\nVendi 4 Alibaba - BABA34 no dia 02/09/2025  s 10:48:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,58, gerando lucro de 1,87%.\nVendi 2 Alibaba - BABA34 no dia 03/09/2025  s 10:23:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,57, gerando lucro de 1,87%.\nVendi 2 Alibaba - BABA34 no dia 04/09/2025  s 11:12:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 25,41, gerando lucro de 1,87%.\nComprei 0,83 ChainLink no dia 05/09/2025  s 14:58:00. O valor de compra (p/unid): R$ 119,67. Atualmente (p/unid): R$ 49,33, gerando decréscimo de 58,78%.\nComprei 2 MercadoLibre - MELI34 no dia 12/09/2025  s 11:08:00. O valor de compra (p/unid): R$ 103,00. Atualmente (p/unid): R$ 70,84, gerando decréscimo de 31,22%.\nComprei 0,01690952 Ethereum no dia 25/09/2025  s 07:18:28. O valor de compra (p/unid): R$ 19.683,59. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 41,87%.\nComprei 3,6 Sui no dia 10/10/2025  s 20:29:23. O valor de compra (p/unid): R$ 15,05. Atualmente (p/unid): R$ 5,06, gerando decréscimo de 66,37%.\nComprei 4,09 Render no dia 10/10/2025  s 20:29:58. O valor de compra (p/unid): R$ 13,43. Atualmente (p/unid): R$ 9,80, gerando decréscimo de 27,01%.\nComprei 0,33 Solana no dia 10/10/2025  s 02:54:21. O valor de compra (p/unid): R$ 1.018,00. Atualmente (p/unid): R$ 486,46, gerando decréscimo de 52,21%.\nComprei 0,0034 Ethereum no dia 25/03/2026  s 05:16:16. O valor de compra (p/unid): R$ 20.400,00. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 43,91%.\nComprei 35,4645 SAPIEN no dia 09/12/2025  s 05:31:50. O valor de compra (p/unid): R$ 0,83. Atualmente (p/unid): R$ 0,41, gerando decréscimo de 51,12%.\nComprei 14,8 Curve DAO no dia 15/12/2025  s 14:32:42. O valor de compra (p/unid): R$ 1,91. Atualmente (p/unid): R$ 1,23, gerando decréscimo de 35,79%.\nComprei 19,13824 FartCoin no dia 18/12/2025  s 08:04:51. O valor de compra (p/unid): R$ 1,52. Atualmente (p/unid): R$ 1,02, gerando decréscimo de 32,62%."
+      name: "7. Resumo do Investimento",
+      rows: 1,
+      columns: 1,
+      sampleHeaders: [
+        "Resumo do Investimento:\n--- Ações ---\nEnergia Demo - DEMO3: Investido R$ 3.000,00 | Atual R$ 3.300,00\nVarejo Verde - VRDE4: Investido R$ 2.500,00 | Atual R$ 2.600,00\nFundo Demo - AZLQ11: Investido R$ 2.000,00 | Atual R$ 2.080,00\nTotal Ações: R$ 7.500,00 R$ 7.980,00\n--- Criptomoedas ---\nBitcoin: Investido R$ 1.500,00 | Atual R$ 1.650,00\nEthereum: Investido R$ 1.000,00 | Atual R$ 1.080,00\nTotal Cripto: R$ 2.500,00 R$ 2.730,00\n--- Reservas ---\nReserva de Emergência: Investido R$ 7.500,00 | Atual R$ 8.000,00\nViagem Demo: Investido R$ 2.000,00 | Atual R$ 2.100,00\nEquipamentos Demo: Investido R$ 1.200,00 | Atual R$ 1.300,00\nTotal Reservas: R$ 10.700,00 R$ 11.400,00\n--- Investimento Geral ---\nTotal Investido: R$ 20.700,00 | Total Atual: R$ 22.110,00"
       ]
     },
     {
-      "name": "8. Registro Diário",
-      "rows": 1162,
-      "columns": 8,
-      "sampleHeaders": [
-        "2025-04-20 00:00:00",
-        "10:08:48",
-        "2528.1"
+      name: "8. Registro Diário",
+      rows: 300,
+      columns: 8,
+      sampleHeaders: [
+        "2026-01-05 00:00:00",
+        "09:12:30",
+        "4800.00"
       ]
     },
     {
-      "name": "9. Registro Diário de Investime",
-      "rows": 1199,
-      "columns": 12,
-      "sampleHeaders": [
-        "2025-08-27 00:00:00",
-        "08:36:27",
-        "7346.89",
-        "110.03",
-        "272.78",
-        "7729.7",
-        "7518.99"
+      name: "9. Registro Diário de Investime",
+      rows: 320,
+      columns: 12,
+      sampleHeaders: [
+        "2026-01-05 00:00:00",
+        "09:15:00",
+        "9500.00",
+        "8000.00",
+        "1200.00",
+        "18700.00",
+        "19500.00"
       ]
     }
   ],
-  "accounts": [
+  accounts: [
     {
-      "name": "NuBank CC",
-      "institution": "NuBank",
-      "type": "checking",
-      "openingBalanceCents": 23,
-      "includeInNetWorth": true,
-      "notes": "Conta corrente identificada na aba Visão Geral."
+      name: "Banco Azul CC",
+      institution: "Banco Azul",
+      type: "checking",
+      openingBalanceCents: 25_000,
+      includeInNetWorth: true,
+      notes: "Conta corrente para demonstração."
     },
     {
-      "name": "Banco do Brasil CC",
-      "institution": "Banco do Brasil",
-      "type": "checking",
-      "openingBalanceCents": 1425,
-      "includeInNetWorth": true,
-      "notes": "Conta corrente identificada na aba Visão Geral."
+      name: "Banco Verde CC",
+      institution: "Banco Verde",
+      type: "checking",
+      openingBalanceCents: 120_000,
+      includeInNetWorth: true,
+      notes: "Conta corrente para demonstração."
     },
     {
-      "name": "MercadoPago CC",
-      "institution": "MercadoPago",
-      "type": "checking",
-      "openingBalanceCents": 98952,
-      "includeInNetWorth": true,
-      "notes": "Conta corrente principal com liquidez mais alta na planilha."
+      name: "Carteira Digital CC",
+      institution: "Carteira Digital",
+      type: "checking",
+      openingBalanceCents: 48_050,
+      includeInNetWorth: true,
+      notes: "Conta digital para demonstração."
     },
     {
-      "name": "Inter CDI",
-      "institution": "Inter",
-      "type": "savings",
-      "openingBalanceCents": 2048,
-      "includeInNetWorth": true,
-      "notes": "Conta/caixa de liquidez no Inter."
-    },
-    {
-      "name": "MPInvest",
-      "institution": "MercadoPago",
-      "type": "reserve",
-      "openingBalanceCents": 751899,
-      "includeInNetWorth": true,
-      "notes": "Reserva identificada como MPInvest."
-    },
-    {
-      "name": "NuInvest",
-      "institution": "NuBank",
-      "type": "investment",
-      "openingBalanceCents": 37042,
-      "includeInNetWorth": true,
-      "notes": "Carteira de ações ligada ao ecossistema Nubank."
-    },
-    {
-      "name": "Binance",
-      "institution": "Binance",
-      "type": "investment",
-      "openingBalanceCents": 163161,
-      "includeInNetWorth": true,
-      "notes": "Carteira cripto consolidada."
+      name: "Banco Verde CDB",
+      institution: "Banco Verde",
+      type: "investment",
+      openingBalanceCents: 300_000,
+      includeInNetWorth: true,
+      notes: "Investimento rendendo na base da planilha demo."
     }
   ],
-  "cards": [
+  cards: [
     {
-      "name": "Cartão Nubank",
-      "brand": "Nubank",
-      "network": "Mastercard",
-      "limitAmountCents": 300000,
-      "closeDay": 18,
-      "dueDay": 25,
-      "settlementAccountName": "NuBank CC"
+      name: "Cartão Azul",
+      brand: "Demo Card",
+      network: "Clássico",
+      limitAmountCents: 800_000,
+      closeDay: 20,
+      dueDay: 28,
+      settlementAccountName: "Banco Azul CC"
     },
     {
-      "name": "Cartão MercadoPago",
-      "brand": "Mercado Pago",
-      "network": "Visa",
-      "limitAmountCents": 150000,
-      "closeDay": 8,
-      "dueDay": 15,
-      "settlementAccountName": "MercadoPago CC"
+      name: "Cartão Verde",
+      brand: "Demo Card",
+      network: "Essencial",
+      limitAmountCents: 400_000,
+      closeDay: 10,
+      dueDay: 18,
+      settlementAccountName: "Carteira Digital CC"
     }
   ],
-  "recurring": [
+  recurring: [
     {
-      "title": "Mesada",
-      "amountCents": 100000,
-      "direction": "income",
-      "frequency": "monthly",
-      "startsOn": "2026-01-12",
-      "nextRunOn": "2026-04-12",
-      "accountName": "MercadoPago CC",
-      "notes": "Reconhecido pela repetição mensal na aba Contas."
+      title: "Salário Demo",
+      amountCents: 500_000,
+      direction: "income",
+      frequency: "monthly",
+      startsOn: "2026-01-05",
+      nextRunOn: "2026-04-05",
+      accountName: "Banco Azul CC",
+      notes: "Renda fictícia do dataset de demonstração."
     },
     {
-      "title": "MPInvest",
-      "amountCents": 8000,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-01-01",
-      "nextRunOn": "2026-04-01",
-      "accountName": "MercadoPago CC",
-      "notes": "Aporte mensal identificado na planilha Money."
+      title: "Streaming Filmes",
+      amountCents: 3_000,
+      direction: "expense",
+      frequency: "monthly",
+      startsOn: "2026-01-10",
+      nextRunOn: "2026-04-10",
+      accountName: "Banco Azul CC",
+      notes: "CARD_RECURRING"
     },
     {
-      "title": "Notebook Futuro",
-      "amountCents": 21012,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-01-26",
-      "nextRunOn": "2026-04-25",
-      "accountName": "MercadoPago CC",
-      "notes": "Objetivo/reserva recorrente identificado na planilha."
+      title: "Academia Corpo",
+      amountCents: 12_000,
+      direction: "expense",
+      frequency: "monthly",
+      startsOn: "2026-01-12",
+      nextRunOn: "2026-04-12",
+      accountName: "Banco Azul CC",
+      notes: "CARD_RECURRING"
     },
     {
-      "title": "Aluguel",
-      "amountCents": 60183,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-03-05",
-      "nextRunOn": "2026-04-05",
-      "accountName": "MercadoPago CC",
-      "notes": "Compromisso fixo da aba Richard."
+      title: "Streaming Música",
+      amountCents: 4_000,
+      direction: "expense",
+      frequency: "monthly",
+      startsOn: "2026-01-08",
+      nextRunOn: "2026-04-08",
+      accountName: "Carteira Digital CC",
+      notes: "CARD_RECURRING"
     },
     {
-      "title": "Internet",
-      "amountCents": 4076,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-03-10",
-      "nextRunOn": "2026-04-10",
-      "accountName": "MercadoPago CC",
-      "notes": "Compromisso fixo da aba Richard."
+      title: "Aluguel Demo",
+      amountCents: 150_000,
+      direction: "expense",
+      frequency: "monthly",
+      startsOn: "2026-01-06",
+      nextRunOn: "2026-04-06",
+      accountName: "Banco Verde CC",
+      notes: ""
     },
     {
-      "title": "Energia",
-      "amountCents": 5541,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-04-19",
-      "nextRunOn": "2026-04-19",
-      "accountName": "MercadoPago CC",
-      "notes": "Compromisso fixo inferido com revisão assistida."
-    },
-    {
-      "title": "Micro-Ondas",
-      "amountCents": 5067,
-      "direction": "expense",
-      "frequency": "monthly",
-      "startsOn": "2026-03-20",
-      "nextRunOn": "2026-04-20",
-      "accountName": "MercadoPago CC",
-      "notes": "Parcela fixa destacada na aba Richard."
+      title: "Internet Demo",
+      amountCents: 9_990,
+      direction: "expense",
+      frequency: "monthly",
+      startsOn: "2026-01-20",
+      nextRunOn: "2026-04-20",
+      accountName: "Banco Verde CC",
+      notes: ""
     }
   ],
-  "cardBills": [
+  cardBills: [
+    { cardSlug: "cartao-azul", billMonth: "2026-03", dueOn: "2026-03-28", closesOn: "2026-03-20", totalAmountCents: 45_000 },
+    { cardSlug: "cartao-azul", billMonth: "2026-04", dueOn: "2026-04-28", closesOn: "2026-04-20", totalAmountCents: 30_000 },
+    { cardSlug: "cartao-azul", billMonth: "2026-05", dueOn: "2026-05-28", closesOn: "2026-05-20", totalAmountCents: 30_000 },
+    { cardSlug: "cartao-azul", billMonth: "2026-06", dueOn: "2026-06-28", closesOn: "2026-06-20", totalAmountCents: 22_500 },
+    { cardSlug: "cartao-azul", billMonth: "2026-07", dueOn: "2026-07-28", closesOn: "2026-07-20", totalAmountCents: 22_500 },
+    { cardSlug: "cartao-azul", billMonth: "2026-08", dueOn: "2026-08-28", closesOn: "2026-08-20", totalAmountCents: 22_500 },
+    { cardSlug: "cartao-verde", billMonth: "2026-03", dueOn: "2026-03-18", closesOn: "2026-03-10", totalAmountCents: 12_000 },
+    { cardSlug: "cartao-verde", billMonth: "2026-04", dueOn: "2026-04-18", closesOn: "2026-04-10", totalAmountCents: 9_000 },
+    { cardSlug: "cartao-verde", billMonth: "2026-05", dueOn: "2026-05-18", closesOn: "2026-05-10", totalAmountCents: 9_000 },
+    { cardSlug: "cartao-verde", billMonth: "2026-06", dueOn: "2026-06-18", closesOn: "2026-06-10", totalAmountCents: 9_000 },
+    { cardSlug: "cartao-verde", billMonth: "2026-07", dueOn: "2026-07-18", closesOn: "2026-07-10", totalAmountCents: 6_000 },
+    { cardSlug: "cartao-verde", billMonth: "2026-08", dueOn: "2026-08-18", closesOn: "2026-08-10", totalAmountCents: 6_000 }
+  ],
+  cardEntries: [
+    { cardSlug: "cartao-azul", dueOn: "2026-03-28", description: "Notebook Demo (1/6)", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-03-28", description: "Academia Corpo", amountCents: 12_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-03-28", description: "Streaming Filmes", amountCents: 3_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-03-28", description: "Supermercado Demo", amountCents: 22_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-04-28", description: "Notebook Demo (2/6)", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-04-28", description: "Academia Corpo", amountCents: 12_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-04-28", description: "Streaming Filmes", amountCents: 3_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-04-28", description: "Farmácia Demo", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-05-28", description: "Notebook Demo (3/6)", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-05-28", description: "Academia Corpo", amountCents: 12_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-05-28", description: "Streaming Filmes", amountCents: 3_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-05-28", description: "Presente Demo", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-06-28", description: "Notebook Demo (4/6)", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-06-28", description: "Academia Corpo", amountCents: 12_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-06-28", description: "Streaming Filmes", amountCents: 3_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-07-28", description: "Notebook Demo (5/6)", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-07-28", description: "Academia Corpo", amountCents: 12_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-07-28", description: "Streaming Filmes", amountCents: 3_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-08-28", description: "Notebook Demo (6/6)", amountCents: 7_500, entryType: "installment" },
+    { cardSlug: "cartao-azul", dueOn: "2026-08-28", description: "Academia Corpo", amountCents: 12_000, entryType: "recurring" },
+    { cardSlug: "cartao-azul", dueOn: "2026-08-28", description: "Streaming Filmes", amountCents: 3_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-03-18", description: "Streaming Música", amountCents: 4_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-03-18", description: "Jantar Demo", amountCents: 8_000, entryType: "installment" },
+    { cardSlug: "cartao-verde", dueOn: "2026-04-18", description: "Streaming Música", amountCents: 4_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-04-18", description: "Delivery Demo", amountCents: 5_000, entryType: "installment" },
+    { cardSlug: "cartao-verde", dueOn: "2026-05-18", description: "Streaming Música", amountCents: 4_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-05-18", description: "Delivery Demo", amountCents: 5_000, entryType: "installment" },
+    { cardSlug: "cartao-verde", dueOn: "2026-06-18", description: "Streaming Música", amountCents: 4_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-06-18", description: "Delivery Demo", amountCents: 5_000, entryType: "installment" },
+    { cardSlug: "cartao-verde", dueOn: "2026-07-18", description: "Streaming Música", amountCents: 4_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-07-18", description: "Delivery Demo", amountCents: 2_000, entryType: "installment" },
+    { cardSlug: "cartao-verde", dueOn: "2026-08-18", description: "Streaming Música", amountCents: 4_000, entryType: "recurring" },
+    { cardSlug: "cartao-verde", dueOn: "2026-08-18", description: "Delivery Demo", amountCents: 2_000, entryType: "installment" }
+  ],
+  reserves: [
     {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-03",
-      "dueOn": "2026-03-15",
-      "closesOn": "2026-03-08",
-      "totalAmountCents": 24642
+      name: "Reserva de Emergência",
+      investedCents: 750_000,
+      previousValueCents: 780_000,
+      currentValueCents: 800_000,
+      totalProfitCents: 50_000,
+      yieldTotalPercent: 0.0667,
+      monthlyProfitCents: 20_000,
+      yieldMonthlyPercent: 0.0256
     },
     {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-04",
-      "dueOn": "2026-04-15",
-      "closesOn": "2026-04-08",
-      "totalAmountCents": 19311
+      name: "Viagem Demo",
+      investedCents: 200_000,
+      previousValueCents: 200_000,
+      currentValueCents: 210_000,
+      totalProfitCents: 10_000,
+      yieldTotalPercent: 0.05,
+      monthlyProfitCents: 10_000,
+      yieldMonthlyPercent: 0.05
     },
     {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-05",
-      "dueOn": "2026-05-15",
-      "closesOn": "2026-05-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-06",
-      "dueOn": "2026-06-15",
-      "closesOn": "2026-06-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-07",
-      "dueOn": "2026-07-15",
-      "closesOn": "2026-07-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-08",
-      "dueOn": "2026-08-15",
-      "closesOn": "2026-08-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-09",
-      "dueOn": "2026-09-15",
-      "closesOn": "2026-09-08",
-      "totalAmountCents": 13876
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-10",
-      "dueOn": "2026-10-15",
-      "closesOn": "2026-10-08",
-      "totalAmountCents": 10012
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-11",
-      "dueOn": "2026-11-15",
-      "closesOn": "2026-11-08",
-      "totalAmountCents": 10012
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2026-12",
-      "dueOn": "2026-12-15",
-      "closesOn": "2026-12-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-01",
-      "dueOn": "2027-01-15",
-      "closesOn": "2027-01-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-02",
-      "dueOn": "2027-02-15",
-      "closesOn": "2027-02-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-03",
-      "dueOn": "2027-03-15",
-      "closesOn": "2027-03-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-04",
-      "dueOn": "2027-04-15",
-      "closesOn": "2027-04-08",
-      "totalAmountCents": 6148
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "billMonth": "2027-05",
-      "dueOn": "2027-05-15",
-      "closesOn": "2027-05-08",
-      "totalAmountCents": 3348
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-03",
-      "dueOn": "2026-03-25",
-      "closesOn": "2026-03-18",
-      "totalAmountCents": 99034
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-04",
-      "dueOn": "2026-04-25",
-      "closesOn": "2026-04-18",
-      "totalAmountCents": 67224
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-05",
-      "dueOn": "2026-05-25",
-      "closesOn": "2026-05-18",
-      "totalAmountCents": 67224
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-06",
-      "dueOn": "2026-06-25",
-      "closesOn": "2026-06-18",
-      "totalAmountCents": 68071
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-07",
-      "dueOn": "2026-07-25",
-      "closesOn": "2026-07-18",
-      "totalAmountCents": 56625
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-08",
-      "dueOn": "2026-08-25",
-      "closesOn": "2026-08-18",
-      "totalAmountCents": 56625
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-09",
-      "dueOn": "2026-09-25",
-      "closesOn": "2026-09-18",
-      "totalAmountCents": 41635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-10",
-      "dueOn": "2026-10-25",
-      "closesOn": "2026-10-18",
-      "totalAmountCents": 25635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-11",
-      "dueOn": "2026-11-25",
-      "closesOn": "2026-11-18",
-      "totalAmountCents": 25635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2026-12",
-      "dueOn": "2026-12-25",
-      "closesOn": "2026-12-18",
-      "totalAmountCents": 25635
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "billMonth": "2027-01",
-      "dueOn": "2027-01-25",
-      "closesOn": "2027-01-18",
-      "totalAmountCents": 25635
+      name: "Equipamentos Demo",
+      investedCents: 120_000,
+      previousValueCents: 125_000,
+      currentValueCents: 130_000,
+      totalProfitCents: 10_000,
+      yieldTotalPercent: 0.0833,
+      monthlyProfitCents: 5_000,
+      yieldMonthlyPercent: 0.04
     }
   ],
-  "cardEntries": [
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Tablet (12/12)",
-      "amountCents": 15000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Airfryer (4/4)",
-      "amountCents": 5350,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Violino (4/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Shorts (5/6)",
-      "amountCents": 1365,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Tenis - Darter Pro (3/5)",
-      "amountCents": 3599,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Sapato (3/4)",
-      "amountCents": 1898,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Mochila Mizuno (3/3)",
-      "amountCents": 1828,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Monitor (4/18)",
-      "amountCents": 3332,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Bicicleta (2/15)",
-      "amountCents": 2797,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "UltraBoost 5 - Netshoes (2/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Cadeira (2/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Iphone 16e (2/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Terno (2/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Uber (1/1)",
-      "amountCents": 8733,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-03-15",
-      "description": "Shorts (2/3)",
-      "amountCents": 2172,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-03-25",
-      "description": "Mouse (1/1)",
-      "amountCents": 6249,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Bicicleta (3/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "Violino (5/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Shorts (6/6)",
-      "amountCents": 1365,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "Tenis - Darter Pro (4/5)",
-      "amountCents": 3599,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Sapato (4/4)",
-      "amountCents": 1898,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Monitor (5/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "UltraBoost 5 - Netshoes (3/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Cadeira (3/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-04-25",
-      "description": "Iphone 16e (3/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Terno (3/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-04-15",
-      "description": "Shorts (3/3)",
-      "amountCents": 2172,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "Violino (6/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "Tenis - Darter Pro (5/5)",
-      "amountCents": 3599,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Bicicleta (4/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Monitor (6/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "UltraBoost 5 - Netshoes (4/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Cadeira (4/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-05-25",
-      "description": "Iphone 16e (4/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-05-15",
-      "description": "Terno (4/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "Violino (7/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Bicicleta (5/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "Cadeira Gamer (6/6)",
-      "amountCents": 4446,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Monitor (7/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Cadeira (5/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "UltraBoost 5 - Netshoes (5/5)",
-      "amountCents": 7000,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-06-15",
-      "description": "Terno (5/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-06-25",
-      "description": "Iphone 16e (5/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Bicicleta (6/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-07-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Monitor (8/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-07-25",
-      "description": "Violino (8/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Cadeira (6/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-07-25",
-      "description": "Iphone 16e (6/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-07-15",
-      "description": "Terno (6/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-08-25",
-      "description": "Violino (9/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Bicicleta (7/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-08-25",
-      "description": "SmartFit",
-      "amountCents": 14990,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Monitor (9/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-08-25",
-      "description": "Iphone 16e (7/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Cadeira (7/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-08-15",
-      "description": "Terno (7/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-09-25",
-      "description": "Violino (10/10)",
-      "amountCents": 16000,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-09-25",
-      "description": "Iphone 16e (8/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Bicicleta (8./15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Monitor (10/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-10-25",
-      "description": "Iphone 16e (9/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Cadeira (8/8)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-09-15",
-      "description": "Terno (8/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-11-25",
-      "description": "Iphone 16e (10/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-10-15",
-      "description": "Bicicleta (9/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2026-12-25",
-      "description": "Iphone 16e (11/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-10-15",
-      "description": "Monitor (11/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-nubank",
-      "dueOn": "2027-01-25",
-      "description": "Iphone 16e (12/12)",
-      "amountCents": 25635,
-      "entryType": "recurring"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-10-15",
-      "description": "Terno (9/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-11-15",
-      "description": "Bicicleta (10/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-11-15",
-      "description": "Monitor (12/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-11-15",
-      "description": "Terno (10/10)",
-      "amountCents": 3864,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-12-15",
-      "description": "Bicicleta (11/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2026-12-15",
-      "description": "Monitor (13/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-01-15",
-      "description": "Monitor (14/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-01-15",
-      "description": "Bicicleta (12/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-02-15",
-      "description": "Monitor (15/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-02-15",
-      "description": "Bicicleta (13/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-03-15",
-      "description": "Monitor (16/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-03-15",
-      "description": "Bicicleta (14/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-04-15",
-      "description": "Bicicleta (15/15)",
-      "amountCents": 2800,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-04-15",
-      "description": "Monitor (17/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
-    },
-    {
-      "cardSlug": "cartao-mercadopago",
-      "dueOn": "2027-05-15",
-      "description": "Monitor (18/18)",
-      "amountCents": 3348,
-      "entryType": "installment"
+  stockPositions: [
+    {
+      ticker: "DEMO3",
+      fullName: "Energia Demo S.A.",
+      quantity: 30,
+      investedCents: 300_000,
+      previousCents: 310_000,
+      currentCents: 330_000,
+      resultTotalCents: 30_000,
+      rentabilityTotalPercent: 0.1
+    },
+    {
+      ticker: "VRDE4",
+      fullName: "Varejo Verde Demo",
+      quantity: 50,
+      investedCents: 250_000,
+      previousCents: 245_000,
+      currentCents: 260_000,
+      resultTotalCents: 10_000,
+      rentabilityTotalPercent: 0.04
+    },
+    {
+      ticker: "AZLQ11",
+      fullName: "Fundo Imobiliário Demo",
+      quantity: 20,
+      investedCents: 200_000,
+      previousCents: 205_000,
+      currentCents: 208_000,
+      resultTotalCents: 8_000,
+      rentabilityTotalPercent: 0.04
     }
   ],
-  "netWorthSummary": {
-    "month": "2026-03",
-    "reservesCents": 751899,
-    "investmentsCents": 200203,
-    "debtsCents": 118344
+  cryptoPositions: [
+    {
+      name: "Bitcoin",
+      quantity: 0.005,
+      investedCents: 150_000,
+      previousCents: 155_000,
+      currentCents: 165_000,
+      totalProfitCents: 15_000
+    },
+    {
+      name: "Ethereum",
+      quantity: 0.05,
+      investedCents: 100_000,
+      previousCents: 102_000,
+      currentCents: 108_000,
+      totalProfitCents: 8_000
+    }
+  ],
+  assetTrades: [
+    {
+      action: "compra",
+      assetName: "DEMO3",
+      quantity: 10,
+      tradeDate: "2025-11-10",
+      totalInitialCents: 100_000,
+      pricePerUnitInitialCents: 10_000,
+      totalCurrentCents: 110_000,
+      pricePerUnitCurrentCents: 11_000,
+      yieldPercent: 0.1,
+      descriptionText: "Compra de demonstração de 10 DEMO3 em 10/11/2025 por R$ 100,00 por unidade.",
+      isCompleted: true
+    },
+    {
+      action: "compra",
+      assetName: "Bitcoin",
+      quantity: 0.002,
+      tradeDate: "2026-01-15",
+      totalInitialCents: 60_000,
+      pricePerUnitInitialCents: 3_000_000,
+      totalCurrentCents: 66_000,
+      pricePerUnitCurrentCents: 3_300_000,
+      yieldPercent: 0.1,
+      descriptionText: "Compra de demonstração de 0,002 Bitcoin em 15/01/2026.",
+      isCompleted: true
+    },
+    {
+      action: "venda",
+      assetName: "VRDE4",
+      quantity: 5,
+      tradeDate: "2026-02-20",
+      totalInitialCents: 25_000,
+      pricePerUnitInitialCents: 5_000,
+      totalCurrentCents: 26_000,
+      pricePerUnitCurrentCents: 5_200,
+      yieldPercent: 0.04,
+      descriptionText: "Venda de demonstração de 5 VRDE4 em 20/02/2026.",
+      isCompleted: true
+    },
+    {
+      action: "compra",
+      assetName: "Ethereum",
+      quantity: 0.01,
+      tradeDate: "2026-03-01",
+      totalInitialCents: 22_000,
+      pricePerUnitInitialCents: 2_200_000,
+      totalCurrentCents: 21_600,
+      pricePerUnitCurrentCents: 2_160_000,
+      yieldPercent: -0.0182,
+      descriptionText: "Compra de demonstração de 0,01 Ethereum em 01/03/2026.",
+      isCompleted: true
+    }
+  ],
+  netWorthSummary: {
+    month: "2026-03",
+    reservesCents: 800_000,
+    investmentsCents: 1_200_000,
+    debtsCents: 166_500
   },
-  "reserves": [
-    {
-      "name": "MeliDólar",
-      "investedCents": 305084,
-      "previousValueCents": 373143,
-      "currentValueCents": 380669,
-      "totalProfitCents": 75585,
-      "yieldTotalPercent": 0.2477514389,
-      "monthlyProfitCents": 7526,
-      "yieldMonthlyPercent": 0.02016921127
-    },
-    {
-      "name": "Carta de Motorista",
-      "investedCents": 150000,
-      "previousValueCents": 213687,
-      "currentValueCents": 213903,
-      "totalProfitCents": 63903,
-      "yieldTotalPercent": 0.42602,
-      "monthlyProfitCents": 216,
-      "yieldMonthlyPercent": 0.001010824243
-    },
-    {
-      "name": "Futuro",
-      "investedCents": 62000,
-      "previousValueCents": 81182,
-      "currentValueCents": 81264,
-      "totalProfitCents": 19264,
-      "yieldTotalPercent": 0.3107096774,
-      "monthlyProfitCents": 82,
-      "yieldMonthlyPercent": 0.001010076125
-    },
-    {
-      "name": "Notebook",
-      "investedCents": 215000,
-      "previousValueCents": 69523,
-      "currentValueCents": 69593,
-      "totalProfitCents": -145407,
-      "yieldTotalPercent": -0.6763116279,
-      "monthlyProfitCents": 70,
-      "yieldMonthlyPercent": 0.001006861039
-    },
-    {
-      "name": "Ações",
-      "investedCents": 1600,
-      "previousValueCents": 3241,
-      "currentValueCents": 3226,
-      "totalProfitCents": 1626,
-      "yieldTotalPercent": 1.01625,
-      "monthlyProfitCents": -15,
-      "yieldMonthlyPercent": -0.004628201172
-    },
-    {
-      "name": "Crypto",
-      "investedCents": 1600,
-      "previousValueCents": 3223,
-      "currentValueCents": 3244,
-      "totalProfitCents": 1644,
-      "yieldTotalPercent": 1.0275,
-      "monthlyProfitCents": 21,
-      "yieldMonthlyPercent": 0.006515668632
-    }
-  ],
-  "stockPositions": [
-    {
-      "ticker": "AMBP3",
-      "fullName": "Ambipar - AMBP3",
-      "quantity": 19,
-      "investedCents": 969,
-      "previousCents": 399,
-      "currentCents": 437,
-      "resultTotalCents": -532,
-      "rentabilityTotalPercent": -0.5490196078
-    },
-    {
-      "ticker": "BABA34",
-      "fullName": "Alibaba - BABA34",
-      "quantity": 5,
-      "investedCents": 11580,
-      "previousCents": 11870,
-      "currentCents": 11800,
-      "resultTotalCents": 220,
-      "rentabilityTotalPercent": 0.01899827288
-    },
-    {
-      "ticker": "EQTL3",
-      "fullName": "Equatorial Energia - EQTL3",
-      "quantity": 2,
-      "investedCents": 6502,
-      "previousCents": 8272,
-      "currentCents": 8234,
-      "resultTotalCents": 1732,
-      "rentabilityTotalPercent": 0.2663795755
-    },
-    {
-      "ticker": "GOLD11",
-      "fullName": "Ouro - GOLD11",
-      "quantity": 1,
-      "investedCents": 2681,
-      "previousCents": 2396,
-      "currentCents": 2403,
-      "resultTotalCents": -278,
-      "rentabilityTotalPercent": -0.103692652
-    },
-    {
-      "ticker": "MELI34",
-      "fullName": "MercadoLibre - MELI34",
-      "quantity": 2,
-      "investedCents": 20607,
-      "previousCents": 14600,
-      "currentCents": 14168,
-      "resultTotalCents": -6439,
-      "rentabilityTotalPercent": -0.3124666376
-    },
-    {
-      "ticker": "AAPL34",
-      "fullName": "Apple - AAPL34",
-      "quantity": 5,
-      "investedCents": 0,
-      "previousCents": 0,
-      "currentCents": 0,
-      "resultTotalCents": 0,
-      "rentabilityTotalPercent": null
-    },
-    {
-      "ticker": "EGIE3",
-      "fullName": "Engie Brasil - EGIE3",
-      "quantity": 0,
-      "investedCents": 0,
-      "previousCents": 0,
-      "currentCents": 0,
-      "resultTotalCents": 0,
-      "rentabilityTotalPercent": null
-    }
-  ],
-  "cryptoPositions": [
-    {
-      "name": "Pi",
-      "quantity": 829.0,
-      "investedCents": 75000,
-      "previousCents": 81621,
-      "currentCents": 81722,
-      "totalProfitCents": 6722
-    },
-    {
-      "name": "Bitcoin",
-      "quantity": 0.00032967,
-      "investedCents": 13328,
-      "previousCents": 23887,
-      "currentCents": 23971,
-      "totalProfitCents": 10643
-    },
-    {
-      "name": "Ethereum",
-      "quantity": 0.02030612,
-      "investedCents": 42724,
-      "previousCents": 23115,
-      "currentCents": 23236,
-      "totalProfitCents": -19488
-    },
-    {
-      "name": "Solana",
-      "quantity": 0.37639607,
-      "investedCents": 38607,
-      "previousCents": 18153,
-      "currentCents": 18310,
-      "totalProfitCents": -20297
-    },
-    {
-      "name": "ChainLink",
-      "quantity": 0.99073401,
-      "investedCents": 12000,
-      "previousCents": 4810,
-      "currentCents": 4887,
-      "totalProfitCents": -7113
-    },
-    {
-      "name": "Render",
-      "quantity": 4.08591,
-      "investedCents": 5400,
-      "previousCents": 3727,
-      "currentCents": 4005,
-      "totalProfitCents": -1395
-    },
-    {
-      "name": "FartCoin",
-      "quantity": 19.13824,
-      "investedCents": 2900,
-      "previousCents": 1812,
-      "currentCents": 1954,
-      "totalProfitCents": -946
-    },
-    {
-      "name": "Sui",
-      "quantity": 3.5964,
-      "investedCents": 5400,
-      "previousCents": 1800,
-      "currentCents": 1820,
-      "totalProfitCents": -3580
-    },
-    {
-      "name": "Curve DAO",
-      "quantity": 14.8,
-      "investedCents": 2824,
-      "previousCents": 1751,
-      "currentCents": 1814,
-      "totalProfitCents": -1010
-    },
-    {
-      "name": "SAPIEN",
-      "quantity": 35.4645,
-      "investedCents": 2916,
-      "previousCents": 1466,
-      "currentCents": 1442,
-      "totalProfitCents": -1474
-    },
-    {
-      "name": "USDT",
-      "quantity": 15.98141462,
-      "investedCents": 0,
-      "previousCents": 0,
-      "currentCents": 0,
-      "totalProfitCents": 0
-    }
-  ],
-  "assetTrades": [
-    {
-      "action": "compra",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 13.0,
-      "tradeDate": "2025-08-28",
-      "totalInitialCents": 30118,
-      "pricePerUnitInitialCents": 2317,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.01865993758,
-      "descriptionText": "Comprei 13 Alibaba - BABA34 no dia 28/08/2025  s 10:38:00. O valor de compra (p/unid): R$ 23,17. Atualmente (p/unid): R$ 23,60, gerando acréscimo de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "venda",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 4.0,
-      "tradeDate": "2025-09-02",
-      "totalInitialCents": 10632,
-      "pricePerUnitInitialCents": 2658,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.1472873365,
-      "descriptionText": "Vendi 4 Alibaba - BABA34 no dia 02/09/2025  s 10:48:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,58, gerando lucro de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "venda",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 2.0,
-      "tradeDate": "2025-09-03",
-      "totalInitialCents": 5314,
-      "pricePerUnitInitialCents": 2657,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.1468557009,
-      "descriptionText": "Vendi 2 Alibaba - BABA34 no dia 03/09/2025  s 10:23:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 26,57, gerando lucro de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "venda",
-      "assetName": "Alibaba - BABA34",
-      "quantity": 2.0,
-      "tradeDate": "2025-09-04",
-      "totalInitialCents": 5082,
-      "pricePerUnitInitialCents": 2541,
-      "totalCurrentCents": 11800,
-      "pricePerUnitCurrentCents": 2360,
-      "yieldPercent": 0.09678597516,
-      "descriptionText": "Vendi 2 Alibaba - BABA34 no dia 04/09/2025  s 11:12:00. O valor de compra (p/unid): R$ 23,17. O valor de venda (p/unid): R$ 25,41, gerando lucro de 1,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "ChainLink",
-      "quantity": 0.83,
-      "tradeDate": "2025-09-05",
-      "totalInitialCents": 9933,
-      "pricePerUnitInitialCents": 11967,
-      "totalCurrentCents": 4887,
-      "pricePerUnitCurrentCents": 4933,
-      "yieldPercent": -0.587804848,
-      "descriptionText": "Comprei 0,83 ChainLink no dia 05/09/2025  s 14:58:00. O valor de compra (p/unid): R$ 119,67. Atualmente (p/unid): R$ 49,33, gerando decréscimo de 58,78%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "MercadoLibre - MELI34",
-      "quantity": 2.0,
-      "tradeDate": "2025-09-12",
-      "totalInitialCents": 20600,
-      "pricePerUnitInitialCents": 10300,
-      "totalCurrentCents": 14168,
-      "pricePerUnitCurrentCents": 7084,
-      "yieldPercent": -0.3122330097,
-      "descriptionText": "Comprei 2 MercadoLibre - MELI34 no dia 12/09/2025  s 11:08:00. O valor de compra (p/unid): R$ 103,00. Atualmente (p/unid): R$ 70,84, gerando decréscimo de 31,22%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Ethereum",
-      "quantity": 0.01690952,
-      "tradeDate": "2025-09-25",
-      "totalInitialCents": 33284,
-      "pricePerUnitInitialCents": 1968359,
-      "totalCurrentCents": 23236,
-      "pricePerUnitCurrentCents": 1144286,
-      "yieldPercent": -0.4186600274,
-      "descriptionText": "Comprei 0,01690952 Ethereum no dia 25/09/2025  s 07:18:28. O valor de compra (p/unid): R$ 19.683,59. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 41,87%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Sui",
-      "quantity": 3.6,
-      "tradeDate": "2025-10-10",
-      "totalInitialCents": 5418,
-      "pricePerUnitInitialCents": 1505,
-      "totalCurrentCents": 1820,
-      "pricePerUnitCurrentCents": 506,
-      "yieldPercent": -0.6637464338,
-      "descriptionText": "Comprei 3,6 Sui no dia 10/10/2025  s 20:29:23. O valor de compra (p/unid): R$ 15,05. Atualmente (p/unid): R$ 5,06, gerando decréscimo de 66,37%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Render",
-      "quantity": 4.09,
-      "tradeDate": "2025-10-10",
-      "totalInitialCents": 5493,
-      "pricePerUnitInitialCents": 1343,
-      "totalCurrentCents": 4005,
-      "pricePerUnitCurrentCents": 980,
-      "yieldPercent": -0.2701431112,
-      "descriptionText": "Comprei 4,09 Render no dia 10/10/2025  s 20:29:58. O valor de compra (p/unid): R$ 13,43. Atualmente (p/unid): R$ 9,80, gerando decréscimo de 27,01%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Solana",
-      "quantity": 0.33,
-      "tradeDate": "2025-10-10",
-      "totalInitialCents": 33594,
-      "pricePerUnitInitialCents": 101800,
-      "totalCurrentCents": 18310,
-      "pricePerUnitCurrentCents": 48646,
-      "yieldPercent": -0.5221457136,
-      "descriptionText": "Comprei 0,33 Solana no dia 10/10/2025  s 02:54:21. O valor de compra (p/unid): R$ 1.018,00. Atualmente (p/unid): R$ 486,46, gerando decréscimo de 52,21%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Ethereum",
-      "quantity": 0.0034,
-      "tradeDate": "2026-03-25",
-      "totalInitialCents": 6936,
-      "pricePerUnitInitialCents": 2040000,
-      "totalCurrentCents": 23236,
-      "pricePerUnitCurrentCents": 1144286,
-      "yieldPercent": -0.4390757034,
-      "descriptionText": "Comprei 0,0034 Ethereum no dia 25/03/2026  s 05:16:16. O valor de compra (p/unid): R$ 20.400,00. Atualmente (p/unid): R$ 11.442,86, gerando decréscimo de 43,91%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "SAPIEN",
-      "quantity": 35.4645,
-      "tradeDate": "2025-12-09",
-      "totalInitialCents": 2950,
-      "pricePerUnitInitialCents": 83,
-      "totalCurrentCents": 1442,
-      "pricePerUnitCurrentCents": 41,
-      "yieldPercent": -0.5111864407,
-      "descriptionText": "Comprei 35,4645 SAPIEN no dia 09/12/2025  s 05:31:50. O valor de compra (p/unid): R$ 0,83. Atualmente (p/unid): R$ 0,41, gerando decréscimo de 51,12%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "Curve DAO",
-      "quantity": 14.8,
-      "tradeDate": "2025-12-15",
-      "totalInitialCents": 2825,
-      "pricePerUnitInitialCents": 191,
-      "totalCurrentCents": 1814,
-      "pricePerUnitCurrentCents": 123,
-      "yieldPercent": -0.3578761062,
-      "descriptionText": "Comprei 14,8 Curve DAO no dia 15/12/2025  s 14:32:42. O valor de compra (p/unid): R$ 1,91. Atualmente (p/unid): R$ 1,23, gerando decréscimo de 35,79%.",
-      "isCompleted": true
-    },
-    {
-      "action": "compra",
-      "assetName": "FartCoin",
-      "quantity": 19.13824,
-      "tradeDate": "2025-12-18",
-      "totalInitialCents": 2900,
-      "pricePerUnitInitialCents": 152,
-      "totalCurrentCents": 1954,
-      "pricePerUnitCurrentCents": 102,
-      "yieldPercent": -0.3262068966,
-      "descriptionText": "Comprei 19,13824 FartCoin no dia 18/12/2025  s 08:04:51. O valor de compra (p/unid): R$ 1,52. Atualmente (p/unid): R$ 1,02, gerando decréscimo de 32,62%.",
-      "isCompleted": true
-    }
-  ],
-  "dashboardHints": {
-    "consolidatedAccountsCents": 1054550,
-    "openBillsCents": 118344,
-    "nextRecurringWindowCents": 103879
+  dashboardHints: {
+    consolidatedAccountsCents: 493_050,
+    openBillsCents: 166_500,
+    nextRecurringWindowCents: 179_990
   }
 } as const satisfies MoneyBootstrapDataset;
 
