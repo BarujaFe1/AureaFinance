@@ -11,6 +11,8 @@ import { formatCurrencyFromCents } from "@/lib/currency";
 import { formatAccountTypeLabel, formatShortDate } from "@/lib/formatters";
 import { listAccountBalanceSnapshots, listAccountsWithBalances } from "@/services/accounts.service";
 
+export const dynamic = "force-dynamic";
+
 function centsToInput(value: number) {
   return (value / 100).toFixed(2).replace(".", ",");
 }

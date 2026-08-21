@@ -13,6 +13,8 @@ import { listAccounts } from "@/services/accounts.service";
 import { listCategories } from "@/services/categories.service";
 import { listArchivedTransactions, listTransactions } from "@/services/transactions.service";
 
+export const dynamic = "force-dynamic";
+
 export default async function TransactionsPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const params = (await searchParams) ?? {};
   const search = String(Array.isArray(params.search) ? params.search[0] : params.search ?? "").trim().toLowerCase();

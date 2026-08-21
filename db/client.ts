@@ -71,15 +71,19 @@ function ensureRuntimeSchema() {
       ON category_budgets(category_id, month);
   `);
 
-  if (!columnExists("recurring_rules", "destination_account_id")) {
+  // On an unmigrated (empty) database these base tables do not exist yet; skip
+  // the compatibility ALTERs so module import never crashes before db:migrate runs.
+  if (tableExists("recurring_rules") && !columnExists("recurring_rules", "destination_account_id")) {
     sqlite.exec("ALTER TABLE recurring_rules ADD COLUMN destination_account_id TEXT REFERENCES accounts(id) ON DELETE SET NULL;");
   }
 
-  if (!columnExists("card_purchases", "purchase_type")) {
-    sqlite.exec("ALTER TABLE card_purchases ADD COLUMN purchase_type TEXT NOT NULL DEFAULT 'parcelado';");
-  }
-  if (!columnExists("card_purchases", "responsible")) {
-    sqlite.exec("ALTER TABLE card_purchases ADD COLUMN responsible TEXT DEFAULT ''; ");
+  if (tableExists("card_purchases")) {
+    if (!columnExists("card_purchases", "purchase_type")) {
+      sqlite.exec("ALTER TABLE card_purchases ADD COLUMN purchase_type TEXT NOT NULL DEFAULT 'parcelado';");
+    }
+    if (!columnExists("card_purchases", "responsible")) {
+      sqlite.exec("ALTER TABLE card_purchases ADD COLUMN responsible TEXT DEFAULT ''; ");
+    }
   }
 
   for (const table of ["transactions", "accounts", "credit_cards", "credit_card_bills", "net_worth_summaries"] as const) {

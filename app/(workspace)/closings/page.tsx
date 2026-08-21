@@ -7,6 +7,8 @@ import { reopenMonthlyClosingAction, runMonthlyClosingAction } from "@/features/
 import { formatCurrencyFromCents } from "@/lib/currency";
 import { buildMonthlyClosing, listMonthlyClosings } from "@/services/monthly-closing.service";
 
+export const dynamic = "force-dynamic";
+
 export default function ClosingsPage() {
   const closings = listMonthlyClosings();
   const currentMonth = new Date().toISOString().slice(0, 7);

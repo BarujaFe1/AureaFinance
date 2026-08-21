@@ -14,6 +14,8 @@ import { getDailyAccountChecklist } from "@/services/accounts.service";
 import { listAssetPositions } from "@/services/net-worth.service";
 import { listAccounts } from "@/services/accounts.service";
 
+export const dynamic = "force-dynamic";
+
 function centsToInput(value: number) {
   return (value / 100).toFixed(2).replace(".", ",");
 }

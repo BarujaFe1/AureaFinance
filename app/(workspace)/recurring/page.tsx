@@ -26,6 +26,8 @@ import { listAccounts } from "@/services/accounts.service";
 import { listCategories } from "@/services/categories.service";
 import { listRecurringRules } from "@/services/recurring.service";
 
+export const dynamic = "force-dynamic";
+
 function centsToInput(value: number) {
   return (value / 100).toFixed(2).replace(".", ",");
 }

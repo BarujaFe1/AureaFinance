@@ -7,6 +7,8 @@ import { formatCurrencyFromCents } from "@/lib/currency";
 import { formatBillEntryTypeLabel, formatStatusLabel } from "@/lib/formatters";
 import { listBills } from "@/services/cards.service";
 
+export const dynamic = "force-dynamic";
+
 export default function BillsPage() {
   const bills = listBills();
 

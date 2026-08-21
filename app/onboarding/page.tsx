@@ -5,6 +5,8 @@ import { listCategories } from "@/services/categories.service";
 import { ensureSettings } from "@/services/settings.service";
 import { getMoneyOnboardingDefaults } from "@/services/money-bootstrap.service";
 
+export const dynamic = "force-dynamic";
+
 export default async function OnboardingPage({
   searchParams
 }: {

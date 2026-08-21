@@ -6,6 +6,8 @@ import { formatTransactionDirectionLabel } from "@/lib/formatters";
 import { listBills } from "@/services/cards.service";
 import { listRecurringRules } from "@/services/recurring.service";
 
+export const dynamic = "force-dynamic";
+
 export default function CalendarPage() {
   const timeline = [
     ...listBills()

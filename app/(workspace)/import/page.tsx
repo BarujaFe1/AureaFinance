@@ -15,6 +15,8 @@ import { SheetMappingEditor } from "@/components/import/sheet-mapping-editor";
 import { getImportBatch } from "@/services/import.service";
 import type { ImportSheetTarget } from "@/types/domain";
 
+export const dynamic = "force-dynamic";
+
 function formatCreatedAt(timestamp: number) {
   return new Date(timestamp).toLocaleDateString("pt-BR");
 }

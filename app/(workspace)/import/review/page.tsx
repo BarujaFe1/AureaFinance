@@ -4,6 +4,8 @@ import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 function getValidationVariant(status: string) {
   if (status === "invalid") return "destructive";
   if (status === "pending") return "secondary";

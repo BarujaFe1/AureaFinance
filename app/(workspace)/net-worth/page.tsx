@@ -10,6 +10,8 @@ import { formatAssetTypeLabel } from "@/lib/formatters";
 import { todayIso } from "@/lib/dates";
 import { getCurrentNetWorthSummary, getDailyNetWorthSnapshot, listAssetPositions, listAssetValueSnapshots, listNetWorthSummaries } from "@/services/net-worth.service";
 
+export const dynamic = "force-dynamic";
+
 function centsToInput(value: number) {
   return (value / 100).toFixed(2).replace(".", ",");
 }

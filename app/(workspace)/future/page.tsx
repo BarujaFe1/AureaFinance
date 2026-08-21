@@ -7,6 +7,8 @@ import { getProjectedCashflow } from "@/services/cashflow.service";
 import { ensureSettings } from "@/services/settings.service";
 import { FutureCashflowChartLazy } from "@/components/lazy/future-cashflow-chart-lazy";
 
+export const dynamic = "force-dynamic";
+
 export default async function FuturePage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   const settings = ensureSettings();
   const params = (await searchParams) ?? {};

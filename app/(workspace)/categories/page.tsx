@@ -26,6 +26,8 @@ import { todayIso } from "@/lib/dates";
 import { listCategories, listTags } from "@/services/categories.service";
 import { getBudgetVsActual } from "@/services/budget.service";
 
+export const dynamic = "force-dynamic";
+
 export default function CategoriesPage() {
   const categoryRows = listCategories();
   const archivedCategories = listCategories(true).filter((row) => !categoryRows.some((current) => current.id === row.id));

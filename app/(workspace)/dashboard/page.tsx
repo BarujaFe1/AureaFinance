@@ -10,6 +10,8 @@ import { getDashboardData } from "@/services/dashboard.service";
 import { getBudgetVsActual } from "@/services/budget.service";
 import { AccountBalanceChartLazy } from "@/components/lazy/account-balance-chart-lazy";
 
+export const dynamic = "force-dynamic";
+
 export default function DashboardPage() {
   const data = getDashboardData();
   const hasTransactions = data.recentTransactions.length > 0;

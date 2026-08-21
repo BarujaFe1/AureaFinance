@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { updateSettingsAction } from "@/features/settings/actions";
 import { ensureSettings } from "@/services/settings.service";
 
+export const dynamic = "force-dynamic";
+
 export default function SettingsPage() {
   const settings = ensureSettings();
 
