@@ -16,7 +16,7 @@ function ensureMainSettings() {
       baseCurrency: "BRL",
       themePreference: "dark",
       userDisplayName: "Você",
-      isOnboarded: false,
+      isOnboarded: true,
       createdAt: now,
       updatedAt: now
     }).run();
