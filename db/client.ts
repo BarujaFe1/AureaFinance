@@ -23,6 +23,11 @@ function columnExists(table: string, column: string) {
 }
 
 function ensureRuntimeSchema() {
+  // Empty database: schema bootstrap is owned by `pnpm db:migrate`. Importing
+  // the client must stay read-only here — concurrent build workers racing DDL
+  // produce SQLITE_BUSY and a half-created schema.
+  if (!tableExists("accounts")) return;
+
   sqlite.exec(`
     CREATE TABLE IF NOT EXISTS asset_value_snapshots (
       id TEXT PRIMARY KEY,
@@ -71,8 +76,8 @@ function ensureRuntimeSchema() {
       ON category_budgets(category_id, month);
   `);
 
-  // On an unmigrated (empty) database these base tables do not exist yet; skip
-  // the compatibility ALTERs so module import never crashes before db:migrate runs.
+  // Legacy databases may predate these columns; add them only when the host
+  // table already exists so module import never crashes.
   if (tableExists("recurring_rules") && !columnExists("recurring_rules", "destination_account_id")) {
     sqlite.exec("ALTER TABLE recurring_rules ADD COLUMN destination_account_id TEXT REFERENCES accounts(id) ON DELETE SET NULL;");
   }
