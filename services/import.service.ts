@@ -12,7 +12,7 @@ import {
 import { parseCurrencyToCents } from "@/lib/currency";
 import { isoMonth, nowTs, parseBrazilianDate } from "@/lib/dates";
 import { repairMojibake, sanitizeText, normalizeLooseText } from "@/lib/text";
-import { fromJson, slugify, toJson, uid } from "@/lib/utils";
+import { contentHash, fromJson, slugify, toJson, uid } from "@/lib/utils";
 import { normalizeBatchMeta, normalizeDryRunReport } from "@/lib/import-meta";
 import type { BatchMeta, BatchSheetInventory, DryRunReport, ImportSheetTarget } from "@/types/domain";
 
@@ -287,7 +287,7 @@ export async function ingestWorkbook(fileName: string, arrayBuffer: ArrayBuffer)
         batchId,
         sheetName: sheet.name,
         rowNumber: index + 1,
-        rowHash: JSON.stringify(payload),
+        rowHash: contentHash(toJson(payload)),
         payloadJson: toJson(payload),
         validationStatus: "pending",
         createdAt: now

@@ -36,3 +36,13 @@ export function fromJson<T>(value: string | null | undefined, fallback: T): T {
     return fallback;
   }
 }
+
+/** FNV-1a content hash — stable fingerprint for import row provenance. */
+export function contentHash(value: string) {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
