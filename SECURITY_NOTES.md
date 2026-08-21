@@ -16,11 +16,11 @@ O `.gitignore` já cobre os casos principais.
 
 ## Achados desta revisão
 
-### 1) Bootstrap com dados sensíveis (corrigido no HEAD; histórico pendente)
+### 1) Bootstrap com dados sensíveis (remediado antes da publicação)
 
-`lib/money-bootstrap.ts` continha registros financeiros reais/pessoais (instituições, nomes e narrativa de gastos de um workbook real).  
-**Ação:** working tree substituída por dataset 100% sintético (`f28eeae`) — contas, cartões, faturas, reservas e posições fictícias, verificados por scan automatizado.  
-**Pendente:** os commits antigos permanecem alcançáveis no histórico Git; remoção definitiva exige rewrite de histórico (gate humano — ver `HISTORY_REWRITE_PLAN.md`).
+`lib/money-bootstrap.ts` continha registros financeiros reais/pessoais de um workbook real.  
+**Ação:** dataset substituído por dados 100% sintéticos (contas, cartões, faturas, reservas e posições fictícias, verificados por scan automatizado).  
+**Histórico:** incidente remediado antes da publicação pública — este repositório foi criado a partir de uma raiz órfã sintética e não contém ancestry Git contaminado anterior. O repositório pré-rewrite e os backups permanecem privados/offline para fins de recuperação.
 
 ### 2) Sem autenticação (by design)
 
